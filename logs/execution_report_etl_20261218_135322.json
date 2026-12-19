@@ -1,0 +1,97 @@
+{
+    "execution_id": "etl_20261218_135322",
+    "start_time": "2026-12-18T13:53:22.392974+00:00",
+    "end_time": "2026-12-18T13:55:22.721578+00:00",
+    "duration_seconds": 120.33,
+    "total_stages": 14,
+    "completed_stages": 14,
+    "failed_stages": 0,
+    "skipped_stages": 0,
+    "stages": [
+        {
+            "stage": "extract_employees",
+            "status": "success",
+            "duration_seconds": 10.25,
+            "timestamp": "2026-12-18T13:53:32.647250+00:00"
+        },
+        {
+            "stage": "extract_skills",
+            "status": "success",
+            "duration_seconds": 17.05,
+            "timestamp": "2026-12-18T13:53:49.696063+00:00"
+        },
+        {
+            "stage": "extract_leaves",
+            "status": "success",
+            "duration_seconds": 19.94,
+            "timestamp": "2026-12-18T13:54:09.633054+00:00"
+        },
+        {
+            "stage": "extract_attendance",
+            "status": "success",
+            "duration_seconds": 10.42,
+            "timestamp": "2026-12-18T13:54:20.051083+00:00"
+        },
+        {
+            "stage": "extract_contracts",
+            "status": "success",
+            "duration_seconds": 10.67,
+            "timestamp": "2026-12-18T13:54:30.722846+00:00"
+        },
+        {
+            "stage": "clean_employees",
+            "status": "success",
+            "duration_seconds": 0.27,
+            "timestamp": "2026-12-18T13:54:30.990303+00:00"
+        },
+        {
+            "stage": "clean_skills",
+            "status": "success",
+            "duration_seconds": 0.31,
+            "timestamp": "2026-12-18T13:54:31.314261+00:00"
+        },
+        {
+            "stage": "clean_leaves",
+            "status": "success",
+            "duration_seconds": 0.29,
+            "timestamp": "2026-12-18T13:54:31.609005+00:00"
+        },
+        {
+            "stage": "clean_attendance",
+            "status": "success",
+            "duration_seconds": 0.38,
+            "timestamp": "2026-12-18T13:54:31.997935+00:00"
+        },
+        {
+            "stage": "clean_contracts",
+            "status": "success",
+            "duration_seconds": 0.37,
+            "timestamp": "2026-12-18T13:54:32.378536+00:00"
+        },
+        {
+            "stage": "pyspark_analytics",
+            "status": "success",
+            "duration_seconds": 47.94,
+            "timestamp": "2026-12-18T13:55:20.327706+00:00"
+        },
+        {
+            "stage": "warehouse_load",
+            "status": "success",
+            "duration_seconds": 0.55,
+            "timestamp": "2026-12-18T13:55:20.887977+00:00"
+        },
+        {
+            "stage": "warehouse_validation",
+            "status": "success",
+            "duration_seconds": 0.53,
+            "timestamp": "2026-12-18T13:55:21.430153+00:00"
+        },
+        {
+            "stage": "elasticsearch_sync",
+            "status": "success",
+            "duration_seconds": 1.27,
+            "timestamp": "2026-12-18T13:55:22.711430+00:00"
+        }
+    ],
+    "overall_status": "SUCCESS"
+}

@@ -1,0 +1,123 @@
+# Logstash Pipeline Configuration
+# RH-BigData: ETL JSON Logs Ingestion
+
+input {
+  # Read JSON log files from logs directory
+  file {
+    path => "/logs/etl_*.json"
+    start_position => "beginning"
+    sincedb_path => "/usr/share/logstash/data/sincedb"
+    codec => "json_lines"
+    
+    # File discovery
+    discover_interval => 15
+    stat_interval => 1
+    
+    # Tags for identification
+    tags => ["etl", "rh-bigdata", "json"]
+  }
+  
+  # Optional: Accept logs via TCP (for real-time streaming)
+  # tcp {
+  #   port => 5000
+  #   codec => "json"
+  #   tags => ["etl", "tcp"]
+  # }
+}
+
+filter {
+  # Parse timestamp
+  date {
+    match => ["@timestamp", "ISO8601"]
+    target => "@timestamp"
+  }
+  
+  # Add index metadata
+  mutate {
+    add_field => {
+      "[@metadata][index_name]" => "rh-bigdata-etl-%{+YYYY.MM.dd}"
+    }
+  }
+  
+  # Ensure required fields exist
+  if ![execution_id] {
+    mutate {
+      add_field => { "execution_id" => "unknown" }
+    }
+  }
+  
+  if ![component] {
+    mutate {
+      add_field => { "component" => "unknown" }
+    }
+  }
+  
+  # Categorize log level
+  if [log_level] == "ERROR" {
+    mutate {
+      add_field => { "severity" => "high" }
+    }
+  } else if [log_level] == "WARNING" {
+    mutate {
+      add_field => { "severity" => "medium" }
+    }
+  } else {
+    mutate {
+      add_field => { "severity" => "low" }
+    }
+  }
+  
+  # Additional sensitive data filtering (defense in depth)
+  mutate {
+    gsub => [
+      "message", "password=\S+", "password=***",
+      "message", "ODOO_PASSWORD=\S+", "ODOO_PASSWORD=***",
+      "message", "DB_PASSWORD=\S+", "DB_PASSWORD=***",
+      "message", "api_key=\S+", "api_key=***",
+      "message", "token=\S+", "token=***"
+    ]
+  }
+  
+  # Parse stage information from component name
+  if [component] =~ /extract/ {
+    mutate { add_field => { "stage" => "extraction" } }
+  } else if [component] =~ /clean/ {
+    mutate { add_field => { "stage" => "cleaning" } }
+  } else if [component] =~ /analytics/ {
+    mutate { add_field => { "stage" => "analytics" } }
+  } else if [component] =~ /warehouse|load/ {
+    mutate { add_field => { "stage" => "warehouse" } }
+  } else if [component] =~ /orchestrator/ {
+    mutate { add_field => { "stage" => "orchestration" } }
+  } else {
+    mutate { add_field => { "stage" => "other" } }
+  }
+  
+  # Add processing timestamp
+  ruby {
+    code => "event.set('processing_timestamp', Time.now.utc.iso8601)"
+  }
+}
+
+output {
+  # Send to Elasticsearch
+  elasticsearch {
+    hosts => ["elasticsearch:9200"]
+    index => "%{[@metadata][index_name]}"
+    
+    # Document ID (use message hash to avoid duplicates)
+    document_id => "%{[@timestamp]}-%{[component]}-%{[thread]}"
+    
+    # Template management
+    manage_template => true
+    template_name => "rh-bigdata-etl"
+    template_overwrite => false
+  }
+  
+  # Debug output (optional - comment out in production)
+  stdout {
+    codec => rubydebug {
+      metadata => true
+    }
+  }
+}

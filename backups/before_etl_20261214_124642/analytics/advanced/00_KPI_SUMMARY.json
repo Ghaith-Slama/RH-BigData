@@ -1,0 +1,74 @@
+{
+    "generation_date": "2026-11-21T01:31:23.804168",
+    "data_sources": {
+        "employees": "data-lake\\processed\\employees_processed.json",
+        "skills": "data-lake\\processed\\skills_processed.json",
+        "leaves": "data-lake\\processed\\leaves_processed.json",
+        "attendance": "data-lake\\processed\\attendance_processed.json",
+        "contracts": "data-lake\\processed\\contracts_processed.json"
+    },
+    "data_validation": {
+        "all_sources_from_odoo": true,
+        "no_template_data_used": true,
+        "template_data_blocked": true
+    },
+    "kpis": {
+        "employees_by_department": {
+            "total_departments": 8,
+            "largest_department": "Management / Research & Development",
+            "largest_department_count": 7
+        },
+        "employees_by_job": {
+            "total_job_titles": 6,
+            "most_common_job": "Experienced Developer",
+            "most_common_job_count": 9
+        },
+        "skills_by_type": {
+            "total_skill_types": 3,
+            "total_skill_assignments": 87,
+            "top_skill_category": "Marketing"
+        },
+        "skills_per_employee": {
+            "average_skills_per_employee": 4.83,
+            "employees_with_skills": 18,
+            "total_employees": 20,
+            "skills_coverage_percentage": 90.0,
+            "max_skills": 9,
+            "top_skilled_employee": "Paul Williams"
+        },
+        "leaves_by_type": {
+            "total_leave_requests": 12,
+            "total_leave_days": 39.0,
+            "most_requested_leave_type": "Sick Time Off"
+        },
+        "leaves_by_employee": {
+            "employees_with_leaves": 6,
+            "avg_requests_per_employee": 2.0
+        },
+        "attendance": {
+            "total_attendance_records": 12,
+            "employees_with_attendance": 2,
+            "attendance_coverage_percentage": 10.0,
+            "total_worked_hours": 75.36,
+            "avg_hours_per_record": 6.28,
+            "data_quality_warning": "LIMITED COVERAGE - Only 2/20 employees tracked"
+        },
+        "contracts": {
+            "total_contracts": 16,
+            "active_contracts": 5,
+            "total_active_wages": 23100.0,
+            "average_active_wage": 4620.0
+        },
+        "cross_dataset_indicators": {
+            "total_employees": 20,
+            "employees_with_contracts": 14,
+            "employees_with_skills": 18,
+            "employees_with_leave_requests": 6,
+            "employees_with_attendance": 2,
+            "contract_coverage_pct": 70.0,
+            "skills_coverage_pct": 90.0,
+            "leave_usage_pct": 30.0,
+            "attendance_coverage_pct": 10.0
+        }
+    }
+}

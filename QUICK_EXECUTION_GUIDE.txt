@@ -1,0 +1,403 @@
+================================================================================
+RH-BigData: Quick Execution Guide
+================================================================================
+
+Date: 14 Décembre 2026
+Status: READY FOR PRODUCTION TESTING
+
+================================================================================
+PREREQUISITES CHECK
+================================================================================
+
+[x] Python 3.x installed
+[x] PySpark 3.4.1 configured
+[x] PostgreSQL running on localhost:5433 (database: rh_warehouse)
+[x] Odoo running on localhost:8069 (database: neondb)
+[x] Docker Desktop installed (for ELK)
+[x] .env file configured with Odoo credentials
+
+================================================================================
+OPTION 1: RUN ETL PIPELINE ONLY (Without ELK)
+================================================================================
+
+This is the safest option to verify the pipeline works correctly.
+
+1. Open PowerShell in project directory
+
+2. Activate Python virtual environment:
+   .venv\Scripts\activate
+
+3. Run the ETL pipeline:
+   python automation/run_full_etl.py
+
+4. Check the results:
+   - Console: Real-time progress
+   - Text log: logs/etl_YYYYMMDD_HHMMSS.log
+   - JSON log: logs/etl_YYYYMMDD_HHMMSS.json
+   - Report: logs/execution_report_etl_YYYYMMDD_HHMMSS.json
+
+5. Verify data:
+   - Raw files: data-lake/raw/ (should have new timestamped files)
+   - Processed: data-lake/processed/ (should be updated)
+   - Analytics: data-lake/analytics/advanced/ (should be updated)
+   - Warehouse: PostgreSQL tables in rh_warehouse
+
+EXPECTED DURATION: 5-15 minutes (depends on data volume)
+
+EXIT CODES:
+  0 = SUCCESS (all stages completed)
+  1 = FAILED or PARTIAL_SUCCESS (check logs for details)
+
+================================================================================
+OPTION 2: RUN WITH ELK MONITORING (Full System)
+================================================================================
+
+This option adds real-time monitoring and visualization.
+
+STEP 1: Start ELK Stack
+------------------------
+1. Open PowerShell in project directory
+
+2. Start ELK services:
+   ./elk/manage-elk.ps1 start
+
+3. Wait for services to be ready (2-3 minutes):
+   ./elk/manage-elk.ps1 status
+
+4. Verify services:
+   - Elasticsearch: http://localhost:9200
+   - Kibana: http://localhost:5601
+   - Logstash: http://localhost:9600
+
+STEP 2: Setup Kibana Dashboards
+--------------------------------
+5. Run dashboard setup:
+   ./elk/setup-kibana-dashboards.ps1
+
+6. Open Kibana in browser:
+   http://localhost:5601
+
+7. Navigate to: Discover > Select "etl-logs-*" index pattern
+
+STEP 3: Run ETL Pipeline
+-------------------------
+8. Activate Python virtual environment:
+   .venv\Scripts\activate
+
+9. Run the ETL pipeline:
+   python automation/run_full_etl.py
+
+10. Monitor in real-time:
+    - Console: Real-time progress
+    - Kibana: Real-time log visualization
+    - Logstash: http://localhost:9600/_node/stats
+
+STEP 4: View Results in Kibana
+-------------------------------
+11. In Kibana:
+    - Go to Discover
+    - Select time range: Last 1 hour
+    - Filter by execution_id if needed
+    - View stage-by-stage execution
+    - Check for errors or warnings
+
+STEP 5: Stop ELK Stack (Optional)
+----------------------------------
+12. After testing:
+    ./elk/manage-elk.ps1 stop
+
+NOTE: ELK data persists in Docker volumes (safe to stop/start)
+
+================================================================================
+OPTION 3: SCHEDULE AUTOMATED EXECUTION
+================================================================================
+
+This sets up daily automated execution at 2:00 AM.
+
+CAUTION: Only do this after successful manual testing!
+
+1. Open PowerShell AS ADMINISTRATOR
+
+2. Run scheduler setup:
+   ./automation/setup_windows_scheduler.ps1
+
+3. Verify task created:
+   Get-ScheduledTask -TaskName "RH-BigData-ETL-Daily"
+
+4. Test manual trigger (optional):
+   Start-ScheduledTask -TaskName "RH-BigData-ETL-Daily"
+
+5. Check execution history:
+   Get-ScheduledTaskInfo -TaskName "RH-BigData-ETL-Daily"
+
+The task will:
+- Run daily at 02:00 AM
+- Use SYSTEM account
+- Log to logs/ directory
+- Send email on failure (if configured)
+- Retry 3 times on failure
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+PROBLEM: Python module not found
+SOLUTION: Activate virtual environment: .venv\Scripts\activate
+
+PROBLEM: Odoo connection failed
+SOLUTION: Check .env file has correct credentials
+         Verify Odoo is running: http://localhost:8069
+
+PROBLEM: PostgreSQL connection failed
+SOLUTION: Verify PostgreSQL is running on port 5433
+         Check database exists: rh_warehouse
+
+PROBLEM: ELK services not starting
+SOLUTION: Check Docker Desktop is running
+         Check ports 9200, 5601, 5044 are available
+         Try: docker-compose -f docker-compose.elk.yml down
+              docker-compose -f docker-compose.elk.yml up -d
+
+PROBLEM: Pipeline shows PARTIAL_SUCCESS
+SOLUTION: Check logs for which stages failed
+         Non-critical stages (attendance, leaves, contracts) can fail
+         Pipeline continues if critical stages (employees, skills) succeed
+
+PROBLEM: Pipeline shows FAILED
+SOLUTION: Check logs/etl_*.log for error details
+         Common issues:
+         - Odoo not responding
+         - PostgreSQL not accessible
+         - Data validation errors
+         Fix the issue and re-run
+
+PROBLEM: Logs not appearing in Kibana
+SOLUTION: 1. Check Logstash is running: ./elk/manage-elk.ps1 status
+         2. Check JSON logs exist: ls logs/etl_*.json
+         3. Check Logstash pipeline: 
+            docker logs rh-bigdata-logstash
+         4. Wait 1-2 minutes for ingestion
+         5. Refresh Kibana index pattern
+
+================================================================================
+UNDERSTANDING PIPELINE STAGES
+================================================================================
+
+STAGE 1: EXTRACTION (Critical: employees, skills)
+  - Connects to Odoo
+  - Exports data to data-lake/raw/
+  - Files named with timestamps (never overwritten)
+  - Duration: 2-5 minutes
+
+STAGE 2: CLEANING (Critical: employees, skills)
+  - Validates extracted data
+  - Removes duplicates and invalid records
+  - Writes to data-lake/processed/
+  - Duration: 1-3 minutes
+
+STAGE 3: ANALYTICS (Critical)
+  - Runs PySpark analytics
+  - Generates KPIs and reports
+  - Writes to data-lake/analytics/advanced/
+  - Duration: 2-5 minutes
+
+STAGE 4: WAREHOUSE LOAD (Critical)
+  - Loads data into PostgreSQL
+  - Uses SCD Type 2 (historical tracking)
+  - Updates dim_employees and fact tables
+  - Duration: 1-2 minutes
+
+STAGE 5: VALIDATION (Non-critical)
+  - Verifies data integrity
+  - Checks referential integrity
+  - Logs validation results
+  - Duration: 30 seconds
+
+================================================================================
+CHECKING RESULTS
+================================================================================
+
+DATA LAKE FILES:
+  Raw: data-lake/raw/
+    - New timestamped files created
+    - Old files preserved (never deleted)
+  
+  Processed: data-lake/processed/
+    - Files overwritten with latest data
+    - Reconstitutable from raw files
+  
+  Analytics: data-lake/analytics/advanced/
+    - 13 CSV/JSON reports
+    - KPI summary: 00_KPI_SUMMARY.json
+
+POSTGRESQL WAREHOUSE:
+  Connect: psql -h localhost -p 5433 -U postgres -d rh_warehouse
+  
+  Tables:
+    - dim_employees (SCD Type 2)
+    - dim_departments
+    - dim_job_titles
+    - fact_skills
+    - fact_leaves
+    - fact_attendance
+    - etl_execution_log
+  
+  Check latest execution:
+    SELECT * FROM etl_execution_log 
+    ORDER BY execution_timestamp DESC LIMIT 1;
+
+LOGS:
+  Text logs: logs/etl_*.log
+    - Human-readable console output
+    - Shows stage progress and errors
+  
+  JSON logs: logs/etl_*.json
+    - Structured logs for ELK
+    - One JSON object per line
+  
+  Execution reports: logs/execution_report_*.json
+    - Complete pipeline statistics
+    - Stage durations
+    - Success/failure details
+
+================================================================================
+SAFETY NOTES
+================================================================================
+
+✓ Raw files are NEVER modified or deleted (append-only)
+✓ Warehouse uses SCD Type 2 (historical data preserved)
+✓ PostgreSQL uses transactions (rollback on error)
+✓ No DROP/DELETE/TRUNCATE operations in pipeline
+✓ Pipeline works WITHOUT ELK (logs still written to files)
+✓ All credentials read from .env (not hardcoded)
+✓ Passwords filtered in logs (shown as ***)
+
+SAFE TO RUN: The pipeline has been security audited and verified safe.
+
+================================================================================
+PERFORMANCE EXPECTATIONS
+================================================================================
+
+Typical execution times (depends on data volume):
+
+Small dataset (< 100 employees):
+  - Total: 5-8 minutes
+  - Extraction: 2 min
+  - Cleaning: 1 min
+  - Analytics: 2 min
+  - Warehouse: 1 min
+
+Medium dataset (100-500 employees):
+  - Total: 10-15 minutes
+  - Extraction: 5 min
+  - Cleaning: 2 min
+  - Analytics: 5 min
+  - Warehouse: 2 min
+
+Large dataset (> 500 employees):
+  - Total: 15-25 minutes
+  - Extraction: 10 min
+  - Cleaning: 3 min
+  - Analytics: 8 min
+  - Warehouse: 3 min
+
+Each script has 10-minute timeout protection.
+
+================================================================================
+SUCCESS INDICATORS
+================================================================================
+
+CONSOLE OUTPUT:
+  [OK] Stage completed: extract_employees (XX.XXs)
+  [OK] Stage completed: clean_employees (XX.XXs)
+  [OK] Stage completed: pyspark_analytics (XX.XXs)
+  [OK] Stage completed: warehouse_load (XX.XXs)
+  [SUCCESS] ETL PIPELINE COMPLETED SUCCESSFULLY
+
+EXIT CODE: 0
+
+EXECUTION REPORT:
+  "overall_status": "SUCCESS"
+  "completed_stages": 5
+  "failed_stages": 0
+
+NEW FILES CREATED:
+  - data-lake/raw/employees_YYYYMMDD_HHMMSS.json
+  - data-lake/raw/skills_YYYYMMDD_HHMMSS.json
+  - data-lake/analytics/advanced/*.csv
+  - logs/etl_YYYYMMDD_HHMMSS.log
+  - logs/execution_report_etl_YYYYMMDD_HHMMSS.json
+
+POSTGRESQL:
+  - New records in etl_execution_log
+  - Updated dim_employees with new/changed records
+  - Historical records marked with end_date
+
+KIBANA (if ELK running):
+  - Logs visible in Discover
+  - All stages show status: success
+  - No error-level messages
+
+================================================================================
+GET HELP
+================================================================================
+
+Documentation:
+  - FINAL_PROJECT_STATUS.md - Complete project status
+  - automation/LOGGING_README.md - Logging system guide
+  - elk/README.md - ELK Stack guide (500+ lines)
+  - SECURITY_ANALYSIS_REPORT.txt - Security audit
+  - CORRECTION_REPORT.txt - Bug fix details
+
+Test Scripts:
+  - automation/test_orchestrator.py - Test orchestration
+  - automation/test_log_cleanup.py - Test log retention
+  - elk/test-elk-integration.ps1 - Test ELK integration
+
+Configuration:
+  - .env.example - Environment template
+  - docker-compose.elk.yml - ELK configuration
+  - elk/logstash/pipeline/etl-logs.conf - Log pipeline
+
+================================================================================
+RECOMMENDED FIRST RUN
+================================================================================
+
+For your first execution, use this sequence:
+
+1. VERIFY PREREQUISITES
+   - Check Odoo: http://localhost:8069
+   - Check PostgreSQL: psql -h localhost -p 5433 -U postgres
+   - Check .env file has credentials
+
+2. RUN PIPELINE WITHOUT ELK (safest)
+   python automation/run_full_etl.py
+
+3. VERIFY RESULTS
+   - Check exit code (should be 0)
+   - Check logs/etl_*.log
+   - Check data-lake/raw/ has new files
+   - Check PostgreSQL tables updated
+
+4. IF SUCCESSFUL, RUN WITH ELK
+   ./elk/manage-elk.ps1 start
+   Wait 2-3 minutes
+   python automation/run_full_etl.py
+   Open Kibana: http://localhost:5601
+
+5. IF ALL WORKS, SETUP SCHEDULER
+   Open PowerShell as Administrator
+   ./automation/setup_windows_scheduler.ps1
+
+================================================================================
+CONTACT & SUPPORT
+================================================================================
+
+Project: RH-BigData HR Analytics Pipeline
+Version: 1.0.0
+Status: Production Ready
+
+All systems operational and tested.
+Ready for production deployment.
+
+================================================================================

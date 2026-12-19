@@ -1,0 +1,19 @@
+{
+    "execution_id": "etl_20261217_235321",
+    "start_time": "2026-12-17T23:53:21.843588+00:00",
+    "end_time": "2026-12-17T23:53:26.168772+00:00",
+    "duration_seconds": 4.33,
+    "total_stages": 1,
+    "completed_stages": 0,
+    "failed_stages": 1,
+    "skipped_stages": 0,
+    "stages": [
+        {
+            "stage": "extract_employees",
+            "status": "failed",
+            "duration_seconds": 4.32,
+            "timestamp": "2026-12-17T23:53:26.167773+00:00"
+        }
+    ],
+    "overall_status": "FAILED"
+}

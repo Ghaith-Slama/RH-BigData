@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-18T23:32:02.021585",
+  "test_session": "fix_verification_1797636541_5421c0",
+  "kafka_config_verified": true,
+  "mongodb_verified": true,
+  "events_published": 5,
+  "events_processed": 0,
+  "events_missing": 5,
+  "total_wait_time_sec": 180.05,
+  "test_status": "PARTIAL",
+  "events_detail": []
+}

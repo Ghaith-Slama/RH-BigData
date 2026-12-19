@@ -1,0 +1,274 @@
+================================================================================
+DÉTAILS DE LA CORRECTION: get_kafka_partition_info()
+================================================================================
+Fichier: tests/scalability_test.py
+Lignes: 88-170
+Date correction: 2026-12-18
+================================================================================
+
+PROBLÈME IDENTIFIÉ
+================================================================================
+
+Symptôme:
+  partition_count = N/A
+  replication_factor = N/A
+
+Cause racine:
+  1. Chemin incorrect de kafka-topics.sh (manquait /opt/kafka/bin/)
+  2. Parsing fragile de la sortie Kafka
+  3. Retour silencieux de 0 en cas d'échec de parsing
+
+Commande exécutée (AVANT):
+  kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic rh-events
+  
+Problème:
+  → Chemin non trouvé dans le container
+
+
+SOLUTION APPLIQUÉE
+================================================================================
+
+Commande corrigée (APRÈS):
+  /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic rh-events
+
+Sortie réelle du topic rh-events:
+------------------------------------------------------------
+Topic: rh-events  TopicId: ... PartitionCount: 3  ReplicationFactor: 1 ...
+	Topic: rh-events	Partition: 0	Leader: 1	Replicas: 1	Isr: 1
+	Topic: rh-events	Partition: 1	Leader: 1	Replicas: 1	Isr: 1
+	Topic: rh-events	Partition: 2	Leader: 1	Replicas: 1	Isr: 1
+
+
+ALGORITHME DE PARSING CORRIGÉ
+================================================================================
+
+ÉTAPE 1: Extraire PartitionCount depuis la première ligne
+------------------------------------------------------------
+Code:
+  if 'PartitionCount:' in line:
+    parts = line.split('PartitionCount:')
+    if len(parts) > 1:
+      count_str = parts[1].strip().split()[0]  # "3  ReplicationFactor: 1" -> "3"
+      partition_count = int(count_str)
+
+Résultat: partition_count = 3
+
+
+ÉTAPE 2: Extraire ReplicationFactor depuis la première ligne
+------------------------------------------------------------
+Code:
+  if 'ReplicationFactor:' in line:
+    parts = line.split('ReplicationFactor:')
+    if len(parts) > 1:
+      rf_str = parts[1].strip().split()[0]  # "1  Configs: ..." -> "1"
+      replication_factor = int(rf_str)
+
+Résultat: replication_factor = 1
+
+
+ÉTAPE 3: Fallback si PartitionCount absent
+------------------------------------------------------------
+Code:
+  if partition_count is None:
+    partition_count = output.count('Partition:')
+    if partition_count == 0:
+      return {
+        'partition_count': 0,
+        'status': 'PARSING_ERROR',
+        'error': 'PartitionCount not found in kafka-topics output'
+      }
+
+Comportement:
+  - Compte les lignes contenant "Partition:" (3 lignes)
+  - Si 0 trouvé: retourne statut explicite PARSING_ERROR
+  - NE JAMAIS retourner 0 silencieusement
+
+
+GESTION D'ERREURS EXHAUSTIVE
+================================================================================
+
+CAS 1: Succès complet
+------------------------------------------------------------
+Retour:
+{
+  'topic': 'rh-events',
+  'partition_count': 3,
+  'replication_factor': 1,
+  'status': 'SUCCESS',
+  'raw_output': '...'
+}
+
+
+CAS 2: Parsing échoué (PartitionCount absent, commande réussie)
+------------------------------------------------------------
+Retour:
+{
+  'topic': 'rh-events',
+  'partition_count': 0,
+  'replication_factor': None,
+  'status': 'PARSING_ERROR',
+  'error': 'PartitionCount not found in kafka-topics output',
+  'raw_output': '...'
+}
+
+
+CAS 3: Commande échouée (returncode != 0)
+------------------------------------------------------------
+Retour:
+{
+  'topic': 'rh-events',
+  'partition_count': 0,
+  'replication_factor': None,
+  'status': 'COMMAND_ERROR',
+  'error': 'kafka-topics command failed with returncode X',
+  'stderr': '...'
+}
+
+
+CAS 4: Exception Python
+------------------------------------------------------------
+Retour:
+{
+  'topic': 'rh-events',
+  'partition_count': 0,
+  'replication_factor': None,
+  'status': 'EXCEPTION',
+  'error': 'exception message'
+}
+
+
+VALIDATION FONCTIONNELLE
+================================================================================
+
+Exécution:
+  python tests/scalability_test.py --enable-load-test
+
+Résultat observé:
+------------------------------------------------------------
+[2/4] Analyse des partitions Kafka...
+  Topic: rh-events
+  Partitions: 3
+
+Validation JSON:
+{
+  "configuration_actuelle": {
+    "kafka": {
+      "topic": "rh-events",
+      "partition_count": 3,
+      "replication_factor": 1,
+      "status": "SUCCESS",
+      "raw_output": "..."
+    }
+  }
+}
+
+✓ VALIDATION CONFIRMÉE: 3 partitions détectées correctement
+
+
+GARANTIES DE SÉCURITÉ
+================================================================================
+
+✓ Lecture seule: docker exec ... kafka-topics.sh --describe
+✓ Aucune modification du topic
+✓ Aucune création/suppression de partition
+✓ Aucun événement publié
+✓ Timeout: 10 secondes maximum
+✓ Gestion erreurs exhaustive sans crash
+✓ Statut explicite (SUCCESS/PARSING_ERROR/COMMAND_ERROR/EXCEPTION)
+✓ Jamais de retour silencieux de 0
+
+
+CODE COMPLET (LIGNES 88-170)
+================================================================================
+
+def get_kafka_partition_info(self) -> Dict:
+    """Récupérer les informations sur les partitions Kafka"""
+    try:
+        # CORRECTION: Utiliser le chemin complet de kafka-topics.sh
+        cmd = 'docker exec rh-bigdata-kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic rh-events'
+        result = subprocess.run(
+            cmd,
+            shell=True,
+            capture_output=True,
+            text=True,
+            timeout=10
+        )
+        
+        if result.returncode == 0:
+            output = result.stdout
+            
+            # Extraire PartitionCount et ReplicationFactor de la première ligne
+            partition_count = None
+            replication_factor = None
+            
+            for line in output.split('\n'):
+                if 'PartitionCount:' in line:
+                    # Parser: "Topic: rh-events  TopicId: ... PartitionCount: 3  ReplicationFactor: 1 ..."
+                    try:
+                        # Extraire PartitionCount
+                        if 'PartitionCount:' in line:
+                            parts = line.split('PartitionCount:')
+                            if len(parts) > 1:
+                                count_str = parts[1].strip().split()[0]
+                                partition_count = int(count_str)
+                        
+                        # Extraire ReplicationFactor
+                        if 'ReplicationFactor:' in line:
+                            parts = line.split('ReplicationFactor:')
+                            if len(parts) > 1:
+                                rf_str = parts[1].strip().split()[0]
+                                replication_factor = int(rf_str)
+                    except (ValueError, IndexError) as e:
+                        logger.warning(f"Erreur parsing ligne Kafka: {e}")
+                    
+                    break  # Première ligne suffit
+            
+            # Fallback: compter "Partition:" si PartitionCount non trouvé
+            if partition_count is None:
+                partition_count = output.count('Partition:')
+                if partition_count == 0:
+                    # Parsing échoué mais commande réussie - statut explicite
+                    logger.error(f"Parsing Kafka échoué: PartitionCount non trouvé dans la sortie")
+                    return {
+                        'topic': 'rh-events',
+                        'partition_count': 0,
+                        'replication_factor': None,
+                        'status': 'PARSING_ERROR',
+                        'error': 'PartitionCount not found in kafka-topics output',
+                        'raw_output': output
+                    }
+            
+            return {
+                'topic': 'rh-events',
+                'partition_count': partition_count,
+                'replication_factor': replication_factor,
+                'status': 'SUCCESS',
+                'raw_output': output
+            }
+        else:
+            # Commande échouée
+            logger.error(f"Commande Kafka échouée (returncode={result.returncode})")
+            logger.error(f"stderr: {result.stderr}")
+            return {
+                'topic': 'rh-events',
+                'partition_count': 0,
+                'replication_factor': None,
+                'status': 'COMMAND_ERROR',
+                'error': f'kafka-topics command failed with returncode {result.returncode}',
+                'stderr': result.stderr
+            }
+    
+    except Exception as e:
+        logger.error(f"Erreur info Kafka: {e}")
+        return {
+            'topic': 'rh-events',
+            'partition_count': 0,
+            'replication_factor': None,
+            'status': 'EXCEPTION',
+            'error': str(e)
+        }
+
+
+================================================================================
+FIN DU DOCUMENT
+================================================================================

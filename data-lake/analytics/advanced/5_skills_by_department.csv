@@ -1,0 +1,24 @@
+department_name,skill_type_name,employees_with_skill,skill_assignments
+,IT,1,1
+Management,Programming Languages,2,4
+Management,Marketing,1,2
+Management,Languages,1,2
+Management / Administration,Marketing,1,4
+Management / Administration,Programming Languages,1,4
+Management / Administration,Languages,1,1
+Management / Professional Services,Marketing,2,5
+Management / Professional Services,Programming Languages,2,4
+Management / Professional Services / IT Testhh=,Marketing,1,4
+Management / Professional Services / IT Testhh=,Languages,1,1
+Management / Professional Services / IT Testhh=,Programming Languages,1,1
+Management / Research & Development,Marketing,7,16
+Management / Research & Development,Programming Languages,5,10
+Management / Research & Development,Languages,5,8
+Management / Research & Development / R&D USA,Marketing,1,4
+Management / Research & Development / R&D USA,Programming Languages,1,1
+Management / Research & Development / R&D USA / Long Term Projects,Marketing,1,4
+Management / Research & Development / R&D USA / Long Term Projects,Programming Languages,1,4
+Management / Research & Development / R&D USA / Long Term Projects,Languages,1,1
+Management / Sales,Languages,2,3
+Management / Sales,Marketing,1,2
+Management / Sales,Programming Languages,1,2

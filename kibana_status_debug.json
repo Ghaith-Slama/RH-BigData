@@ -1,0 +1,2188 @@
+﻿{
+    "name":  "rh-bigdata-kibana",
+    "uuid":  "e8029579-01c1-4ee6-b586-2464e0399dfc",
+    "version":  {
+                    "number":  "8.11.0",
+                    "build_hash":  "f2ea0c43ec0d854259d63d926b97e5c556b5f6b2",
+                    "build_number":  68160,
+                    "build_snapshot":  false,
+                    "build_date":  "2023-11-04T11:05:45.363Z"
+                },
+    "status":  {
+                   "overall":  {
+                                   "level":  "degraded",
+                                   "summary":  "123 services are degraded: security, cloudLinks, data and 120 other(s)",
+                                   "detail":  "See the status page for more information",
+                                   "meta":  {
+                                                "affectedServices":  [
+                                                                         "security",
+                                                                         "cloudLinks",
+                                                                         "data",
+                                                                         "encryptedSavedObjects",
+                                                                         "files",
+                                                                         "lists",
+                                                                         "snapshotRestore",
+                                                                         "telemetry",
+                                                                         "actions",
+                                                                         "apmDataAccess",
+                                                                         "charts",
+                                                                         "dataViewEditor",
+                                                                         "dataViewFieldEditor",
+                                                                         "ecsDataQualityDashboard",
+                                                                         "fileUpload",
+                                                                         "filesManagement",
+                                                                         "licenseManagement",
+                                                                         "savedObjects",
+                                                                         "telemetryManagementSection",
+                                                                         "unifiedDocViewer",
+                                                                         "assetManager",
+                                                                         "ingestPipelines",
+                                                                         "notifications",
+                                                                         "savedObjectsTaggingOss",
+                                                                         "watcher",
+                                                                         "savedObjectsManagement",
+                                                                         "savedObjectsTagging",
+                                                                         "embeddable",
+                                                                         "globalSearchBar",
+                                                                         "unifiedSearch",
+                                                                         "dataViewManagement",
+                                                                         "imageEmbeddable",
+                                                                         "navigation",
+                                                                         "presentationUtil",
+                                                                         "savedSearch",
+                                                                         "uiActionsEnhanced",
+                                                                         "controls",
+                                                                         "embeddableEnhanced",
+                                                                         "expressionError",
+                                                                         "expressionImage",
+                                                                         "expressionMetric",
+                                                                         "expressionRepeatImage",
+                                                                         "expressionRevealImage",
+                                                                         "expressionShape",
+                                                                         "graph",
+                                                                         "kibanaOverview",
+                                                                         "urlDrilldown",
+                                                                         "visualizations",
+                                                                         "dashboard",
+                                                                         "eventAnnotation",
+                                                                         "expressionGauge",
+                                                                         "expressionHeatmap",
+                                                                         "expressionLegacyMetricVis",
+                                                                         "expressionMetricVis",
+                                                                         "expressionPartitionVis",
+                                                                         "expressionTagcloud",
+                                                                         "visDefaultEditor",
+                                                                         "visTypeHeatmap",
+                                                                         "visTypeMarkdown",
+                                                                         "visTypeMetric",
+                                                                         "visTypeTable",
+                                                                         "visTypeTagcloud",
+                                                                         "visTypeTimelion",
+                                                                         "visTypeTimeseries",
+                                                                         "visTypeVega",
+                                                                         "visTypeVislib",
+                                                                         "visTypeXy",
+                                                                         "dashboardEnhanced",
+                                                                         "expressionXY",
+                                                                         "inputControlVis",
+                                                                         "triggersActionsUi",
+                                                                         "visTypeGauge",
+                                                                         "visTypePie",
+                                                                         "lens",
+                                                                         "links",
+                                                                         "ruleRegistry",
+                                                                         "stackAlerts",
+                                                                         "stackConnectors",
+                                                                         "transform",
+                                                                         "cases",
+                                                                         "discover",
+                                                                         "eventAnnotationListing",
+                                                                         "maps",
+                                                                         "aiops",
+                                                                         "dataVisualizer",
+                                                                         "discoverEnhanced",
+                                                                         "observabilityShared",
+                                                                         "reporting",
+                                                                         "threatIntelligence",
+                                                                         "timelines",
+                                                                         "canvas",
+                                                                         "cloudSecurityPosture",
+                                                                         "indexManagement",
+                                                                         "logExplorer",
+                                                                         "ml",
+                                                                         "observabilityAIAssistant",
+                                                                         "osquery",
+                                                                         "sessionView",
+                                                                         "elasticAssistant",
+                                                                         "exploratoryView",
+                                                                         "indexLifecycleManagement",
+                                                                         "kubernetesSecurity",
+                                                                         "logsShared",
+                                                                         "observabilityLogExplorer",
+                                                                         "remoteClusters",
+                                                                         "rollup",
+                                                                         "textBasedLanguages",
+                                                                         "cloudDefend",
+                                                                         "crossClusterReplication",
+                                                                         "enterpriseSearch",
+                                                                         "observability",
+                                                                         "infra",
+                                                                         "observabilityOnboarding",
+                                                                         "securitySolution",
+                                                                         "synthetics",
+                                                                         "uptime",
+                                                                         "apm",
+                                                                         "monitoring",
+                                                                         "securitySolutionEss",
+                                                                         "upgradeAssistant",
+                                                                         "logstash",
+                                                                         "ux",
+                                                                         "taskManager"
+                                                                     ]
+                                            }
+                               },
+                   "core":  {
+                                "elasticsearch":  {
+                                                      "level":  "available",
+                                                      "summary":  "Elasticsearch is available",
+                                                      "meta":  {
+                                                                   "warningNodes":  [
+
+                                                                                    ],
+                                                                   "incompatibleNodes":  [
+
+                                                                                         ]
+                                                               }
+                                                  },
+                                "savedObjects":  {
+                                                     "level":  "available",
+                                                     "summary":  "SavedObjects service has completed migrations and is available",
+                                                     "meta":  {
+                                                                  "migratedIndices":  {
+                                                                                          "migrated":  0,
+                                                                                          "skipped":  0,
+                                                                                          "patched":  6
+                                                                                      }
+                                                              }
+                                                 }
+                            },
+                   "plugins":  {
+                                   "licensing":  {
+                                                     "level":  "available",
+                                                     "summary":  "License fetched"
+                                                 },
+                                   "banners":  {
+                                                   "level":  "available",
+                                                   "summary":  "All dependencies are available"
+                                               },
+                                   "customBranding":  {
+                                                          "level":  "available",
+                                                          "summary":  "All dependencies are available"
+                                                      },
+                                   "features":  {
+                                                    "level":  "available",
+                                                    "summary":  "All dependencies are available"
+                                                },
+                                   "globalSearch":  {
+                                                        "level":  "available",
+                                                        "summary":  "All dependencies are available"
+                                                    },
+                                   "mapsEms":  {
+                                                   "level":  "available",
+                                                   "summary":  "All dependencies are available"
+                                               },
+                                   "globalSearchProviders":  {
+                                                                 "level":  "available",
+                                                                 "summary":  "All dependencies are available"
+                                                             },
+                                   "guidedOnboarding":  {
+                                                            "level":  "available",
+                                                            "summary":  "All dependencies are available"
+                                                        },
+                                   "home":  {
+                                                "level":  "available",
+                                                "summary":  "All dependencies are available"
+                                            },
+                                   "console":  {
+                                                   "level":  "available",
+                                                   "summary":  "All dependencies are available"
+                                               },
+                                   "grokdebugger":  {
+                                                        "level":  "available",
+                                                        "summary":  "All dependencies are available"
+                                                    },
+                                   "management":  {
+                                                      "level":  "available",
+                                                      "summary":  "All dependencies are available"
+                                                  },
+                                   "painlessLab":  {
+                                                       "level":  "available",
+                                                       "summary":  "All dependencies are available"
+                                                   },
+                                   "searchprofiler":  {
+                                                          "level":  "available",
+                                                          "summary":  "All dependencies are available"
+                                                      },
+                                   "advancedSettings":  {
+                                                            "level":  "available",
+                                                            "summary":  "All dependencies are available"
+                                                        },
+                                   "cloudDataMigration":  {
+                                                              "level":  "available",
+                                                              "summary":  "All dependencies are available"
+                                                          },
+                                   "spaces":  {
+                                                  "level":  "available",
+                                                  "summary":  "All dependencies are available"
+                                              },
+                                   "eventLog":  {
+                                                    "level":  "available",
+                                                    "summary":  "All dependencies are available"
+                                                },
+                                   "security":  {
+                                                    "level":  "degraded",
+                                                    "summary":  "1 service is degraded: taskManager",
+                                                    "detail":  "See the status page for more information",
+                                                    "meta":  {
+                                                                 "affectedServices":  [
+                                                                                          "taskManager"
+                                                                                      ]
+                                                             }
+                                                },
+                                   "cloudLinks":  {
+                                                      "level":  "degraded",
+                                                      "summary":  "1 service is degraded: security",
+                                                      "detail":  "See the status page for more information",
+                                                      "meta":  {
+                                                                   "affectedServices":  [
+                                                                                            "security"
+                                                                                        ]
+                                                               }
+                                                  },
+                                   "data":  {
+                                                "level":  "degraded",
+                                                "summary":  "1 service is degraded: security",
+                                                "detail":  "See the status page for more information",
+                                                "meta":  {
+                                                             "affectedServices":  [
+                                                                                      "security"
+                                                                                  ]
+                                                         }
+                                            },
+                                   "encryptedSavedObjects":  {
+                                                                 "level":  "degraded",
+                                                                 "summary":  "1 service is degraded: security",
+                                                                 "detail":  "See the status page for more information",
+                                                                 "meta":  {
+                                                                              "affectedServices":  [
+                                                                                                       "security"
+                                                                                                   ]
+                                                                          }
+                                                             },
+                                   "files":  {
+                                                 "level":  "degraded",
+                                                 "summary":  "1 service is degraded: security",
+                                                 "detail":  "See the status page for more information",
+                                                 "meta":  {
+                                                              "affectedServices":  [
+                                                                                       "security"
+                                                                                   ]
+                                                          }
+                                             },
+                                   "lists":  {
+                                                 "level":  "degraded",
+                                                 "summary":  "1 service is degraded: security",
+                                                 "detail":  "See the status page for more information",
+                                                 "meta":  {
+                                                              "affectedServices":  [
+                                                                                       "security"
+                                                                                   ]
+                                                          }
+                                             },
+                                   "snapshotRestore":  {
+                                                           "level":  "degraded",
+                                                           "summary":  "1 service is degraded: security",
+                                                           "detail":  "See the status page for more information",
+                                                           "meta":  {
+                                                                        "affectedServices":  [
+                                                                                                 "security"
+                                                                                             ]
+                                                                    }
+                                                       },
+                                   "telemetry":  {
+                                                     "level":  "degraded",
+                                                     "summary":  "1 service is degraded: security",
+                                                     "detail":  "See the status page for more information",
+                                                     "meta":  {
+                                                                  "affectedServices":  [
+                                                                                           "security"
+                                                                                       ]
+                                                              }
+                                                 },
+                                   "actions":  {
+                                                   "level":  "degraded",
+                                                   "summary":  "3 services are degraded: taskManager, encryptedSavedObjects, security",
+                                                   "detail":  "See the status page for more information",
+                                                   "meta":  {
+                                                                "affectedServices":  [
+                                                                                         "taskManager",
+                                                                                         "encryptedSavedObjects",
+                                                                                         "security"
+                                                                                     ]
+                                                            }
+                                               },
+                                   "apmDataAccess":  {
+                                                         "level":  "degraded",
+                                                         "summary":  "1 service is degraded: data",
+                                                         "detail":  "See the status page for more information",
+                                                         "meta":  {
+                                                                      "affectedServices":  [
+                                                                                               "data"
+                                                                                           ]
+                                                                  }
+                                                     },
+                                   "charts":  {
+                                                  "level":  "degraded",
+                                                  "summary":  "1 service is degraded: data",
+                                                  "detail":  "See the status page for more information",
+                                                  "meta":  {
+                                                               "affectedServices":  [
+                                                                                        "data"
+                                                                                    ]
+                                                           }
+                                              },
+                                   "dataViewEditor":  {
+                                                          "level":  "degraded",
+                                                          "summary":  "1 service is degraded: data",
+                                                          "detail":  "See the status page for more information",
+                                                          "meta":  {
+                                                                       "affectedServices":  [
+                                                                                                "data"
+                                                                                            ]
+                                                                   }
+                                                      },
+                                   "dataViewFieldEditor":  {
+                                                               "level":  "degraded",
+                                                               "summary":  "1 service is degraded: data",
+                                                               "detail":  "See the status page for more information",
+                                                               "meta":  {
+                                                                            "affectedServices":  [
+                                                                                                     "data"
+                                                                                                 ]
+                                                                        }
+                                                           },
+                                   "ecsDataQualityDashboard":  {
+                                                                   "level":  "degraded",
+                                                                   "summary":  "1 service is degraded: data",
+                                                                   "detail":  "See the status page for more information",
+                                                                   "meta":  {
+                                                                                "affectedServices":  [
+                                                                                                         "data"
+                                                                                                     ]
+                                                                            }
+                                                               },
+                                   "fileUpload":  {
+                                                      "level":  "degraded",
+                                                      "summary":  "2 services are degraded: data, security",
+                                                      "detail":  "See the status page for more information",
+                                                      "meta":  {
+                                                                   "affectedServices":  [
+                                                                                            "data",
+                                                                                            "security"
+                                                                                        ]
+                                                               }
+                                                  },
+                                   "filesManagement":  {
+                                                           "level":  "degraded",
+                                                           "summary":  "1 service is degraded: files",
+                                                           "detail":  "See the status page for more information",
+                                                           "meta":  {
+                                                                        "affectedServices":  [
+                                                                                                 "files"
+                                                                                             ]
+                                                                    }
+                                                       },
+                                   "licenseManagement":  {
+                                                             "level":  "degraded",
+                                                             "summary":  "1 service is degraded: telemetry",
+                                                             "detail":  "See the status page for more information",
+                                                             "meta":  {
+                                                                          "affectedServices":  [
+                                                                                                   "telemetry"
+                                                                                               ]
+                                                                      }
+                                                         },
+                                   "savedObjects":  {
+                                                        "level":  "degraded",
+                                                        "summary":  "1 service is degraded: data",
+                                                        "detail":  "See the status page for more information",
+                                                        "meta":  {
+                                                                     "affectedServices":  [
+                                                                                              "data"
+                                                                                          ]
+                                                                 }
+                                                    },
+                                   "telemetryManagementSection":  {
+                                                                      "level":  "degraded",
+                                                                      "summary":  "1 service is degraded: telemetry",
+                                                                      "detail":  "See the status page for more information",
+                                                                      "meta":  {
+                                                                                   "affectedServices":  [
+                                                                                                            "telemetry"
+                                                                                                        ]
+                                                                               }
+                                                                  },
+                                   "unifiedDocViewer":  {
+                                                            "level":  "degraded",
+                                                            "summary":  "1 service is degraded: data",
+                                                            "detail":  "See the status page for more information",
+                                                            "meta":  {
+                                                                         "affectedServices":  [
+                                                                                                  "data"
+                                                                                              ]
+                                                                     }
+                                                        },
+                                   "assetManager":  {
+                                                        "level":  "degraded",
+                                                        "summary":  "1 service is degraded: apmDataAccess",
+                                                        "detail":  "See the status page for more information",
+                                                        "meta":  {
+                                                                     "affectedServices":  [
+                                                                                              "apmDataAccess"
+                                                                                          ]
+                                                                 }
+                                                    },
+                                   "ingestPipelines":  {
+                                                           "level":  "degraded",
+                                                           "summary":  "2 services are degraded: fileUpload, security",
+                                                           "detail":  "See the status page for more information",
+                                                           "meta":  {
+                                                                        "affectedServices":  [
+                                                                                                 "fileUpload",
+                                                                                                 "security"
+                                                                                             ]
+                                                                    }
+                                                       },
+                                   "notifications":  {
+                                                         "level":  "degraded",
+                                                         "summary":  "1 service is degraded: actions",
+                                                         "detail":  "See the status page for more information",
+                                                         "meta":  {
+                                                                      "affectedServices":  [
+                                                                                               "actions"
+                                                                                           ]
+                                                                  }
+                                                     },
+                                   "savedObjectsTaggingOss":  {
+                                                                  "level":  "degraded",
+                                                                  "summary":  "1 service is degraded: savedObjects",
+                                                                  "detail":  "See the status page for more information",
+                                                                  "meta":  {
+                                                                               "affectedServices":  [
+                                                                                                        "savedObjects"
+                                                                                                    ]
+                                                                           }
+                                                              },
+                                   "watcher":  {
+                                                   "level":  "degraded",
+                                                   "summary":  "3 services are degraded: charts, data, licenseManagement",
+                                                   "detail":  "See the status page for more information",
+                                                   "meta":  {
+                                                                "affectedServices":  [
+                                                                                         "charts",
+                                                                                         "data",
+                                                                                         "licenseManagement"
+                                                                                     ]
+                                                            }
+                                               },
+                                   "savedObjectsManagement":  {
+                                                                  "level":  "degraded",
+                                                                  "summary":  "2 services are degraded: data, savedObjectsTaggingOss",
+                                                                  "detail":  "See the status page for more information",
+                                                                  "meta":  {
+                                                                               "affectedServices":  [
+                                                                                                        "data",
+                                                                                                        "savedObjectsTaggingOss"
+                                                                                                    ]
+                                                                           }
+                                                              },
+                                   "savedObjectsTagging":  {
+                                                               "level":  "degraded",
+                                                               "summary":  "2 services are degraded: savedObjectsTaggingOss, security",
+                                                               "detail":  "See the status page for more information",
+                                                               "meta":  {
+                                                                            "affectedServices":  [
+                                                                                                     "savedObjectsTaggingOss",
+                                                                                                     "security"
+                                                                                                 ]
+                                                                        }
+                                                           },
+                                   "embeddable":  {
+                                                      "level":  "degraded",
+                                                      "summary":  "3 services are degraded: data, savedObjectsManagement, savedObjectsTaggingOss",
+                                                      "detail":  "See the status page for more information",
+                                                      "meta":  {
+                                                                   "affectedServices":  [
+                                                                                            "data",
+                                                                                            "savedObjectsManagement",
+                                                                                            "savedObjectsTaggingOss"
+                                                                                        ]
+                                                               }
+                                                  },
+                                   "globalSearchBar":  {
+                                                           "level":  "degraded",
+                                                           "summary":  "1 service is degraded: savedObjectsTagging",
+                                                           "detail":  "See the status page for more information",
+                                                           "meta":  {
+                                                                        "affectedServices":  [
+                                                                                                 "savedObjectsTagging"
+                                                                                             ]
+                                                                    }
+                                                       },
+                                   "unifiedSearch":  {
+                                                         "level":  "degraded",
+                                                         "summary":  "2 services are degraded: data, savedObjectsManagement",
+                                                         "detail":  "See the status page for more information",
+                                                         "meta":  {
+                                                                      "affectedServices":  [
+                                                                                               "data",
+                                                                                               "savedObjectsManagement"
+                                                                                           ]
+                                                                  }
+                                                     },
+                                   "dataViewManagement":  {
+                                                              "level":  "degraded",
+                                                              "summary":  "5 services are degraded: data, dataViewFieldEditor, dataViewEditor and 2 other(s)",
+                                                              "detail":  "See the status page for more information",
+                                                              "meta":  {
+                                                                           "affectedServices":  [
+                                                                                                    "data",
+                                                                                                    "dataViewFieldEditor",
+                                                                                                    "dataViewEditor",
+                                                                                                    "unifiedSearch",
+                                                                                                    "savedObjectsManagement"
+                                                                                                ]
+                                                                       }
+                                                          },
+                                   "imageEmbeddable":  {
+                                                           "level":  "degraded",
+                                                           "summary":  "3 services are degraded: embeddable, files, security",
+                                                           "detail":  "See the status page for more information",
+                                                           "meta":  {
+                                                                        "affectedServices":  [
+                                                                                                 "embeddable",
+                                                                                                 "files",
+                                                                                                 "security"
+                                                                                             ]
+                                                                    }
+                                                       },
+                                   "navigation":  {
+                                                      "level":  "degraded",
+                                                      "summary":  "1 service is degraded: unifiedSearch",
+                                                      "detail":  "See the status page for more information",
+                                                      "meta":  {
+                                                                   "affectedServices":  [
+                                                                                            "unifiedSearch"
+                                                                                        ]
+                                                               }
+                                                  },
+                                   "presentationUtil":  {
+                                                            "level":  "degraded",
+                                                            "summary":  "2 services are degraded: savedObjects, embeddable",
+                                                            "detail":  "See the status page for more information",
+                                                            "meta":  {
+                                                                         "affectedServices":  [
+                                                                                                  "savedObjects",
+                                                                                                  "embeddable"
+                                                                                              ]
+                                                                     }
+                                                        },
+                                   "savedSearch":  {
+                                                       "level":  "degraded",
+                                                       "summary":  "3 services are degraded: data, embeddable, savedObjectsTaggingOss",
+                                                       "detail":  "See the status page for more information",
+                                                       "meta":  {
+                                                                    "affectedServices":  [
+                                                                                             "data",
+                                                                                             "embeddable",
+                                                                                             "savedObjectsTaggingOss"
+                                                                                         ]
+                                                                }
+                                                   },
+                                   "uiActionsEnhanced":  {
+                                                             "level":  "degraded",
+                                                             "summary":  "1 service is degraded: embeddable",
+                                                             "detail":  "See the status page for more information",
+                                                             "meta":  {
+                                                                          "affectedServices":  [
+                                                                                                   "embeddable"
+                                                                                               ]
+                                                                      }
+                                                         },
+                                   "controls":  {
+                                                    "level":  "degraded",
+                                                    "summary":  "5 services are degraded: presentationUtil, savedObjects, embeddable and 2 other(s)",
+                                                    "detail":  "See the status page for more information",
+                                                    "meta":  {
+                                                                 "affectedServices":  [
+                                                                                          "presentationUtil",
+                                                                                          "savedObjects",
+                                                                                          "embeddable",
+                                                                                          "data",
+                                                                                          "unifiedSearch"
+                                                                                      ]
+                                                             }
+                                                },
+                                   "embeddableEnhanced":  {
+                                                              "level":  "degraded",
+                                                              "summary":  "2 services are degraded: embeddable, uiActionsEnhanced",
+                                                              "detail":  "See the status page for more information",
+                                                              "meta":  {
+                                                                           "affectedServices":  [
+                                                                                                    "embeddable",
+                                                                                                    "uiActionsEnhanced"
+                                                                                                ]
+                                                                       }
+                                                          },
+                                   "expressionError":  {
+                                                           "level":  "degraded",
+                                                           "summary":  "1 service is degraded: presentationUtil",
+                                                           "detail":  "See the status page for more information",
+                                                           "meta":  {
+                                                                        "affectedServices":  [
+                                                                                                 "presentationUtil"
+                                                                                             ]
+                                                                    }
+                                                       },
+                                   "expressionImage":  {
+                                                           "level":  "degraded",
+                                                           "summary":  "1 service is degraded: presentationUtil",
+                                                           "detail":  "See the status page for more information",
+                                                           "meta":  {
+                                                                        "affectedServices":  [
+                                                                                                 "presentationUtil"
+                                                                                             ]
+                                                                    }
+                                                       },
+                                   "expressionMetric":  {
+                                                            "level":  "degraded",
+                                                            "summary":  "1 service is degraded: presentationUtil",
+                                                            "detail":  "See the status page for more information",
+                                                            "meta":  {
+                                                                         "affectedServices":  [
+                                                                                                  "presentationUtil"
+                                                                                              ]
+                                                                     }
+                                                        },
+                                   "expressionRepeatImage":  {
+                                                                 "level":  "degraded",
+                                                                 "summary":  "1 service is degraded: presentationUtil",
+                                                                 "detail":  "See the status page for more information",
+                                                                 "meta":  {
+                                                                              "affectedServices":  [
+                                                                                                       "presentationUtil"
+                                                                                                   ]
+                                                                          }
+                                                             },
+                                   "expressionRevealImage":  {
+                                                                 "level":  "degraded",
+                                                                 "summary":  "1 service is degraded: presentationUtil",
+                                                                 "detail":  "See the status page for more information",
+                                                                 "meta":  {
+                                                                              "affectedServices":  [
+                                                                                                       "presentationUtil"
+                                                                                                   ]
+                                                                          }
+                                                             },
+                                   "expressionShape":  {
+                                                           "level":  "degraded",
+                                                           "summary":  "1 service is degraded: presentationUtil",
+                                                           "detail":  "See the status page for more information",
+                                                           "meta":  {
+                                                                        "affectedServices":  [
+                                                                                                 "presentationUtil"
+                                                                                             ]
+                                                                    }
+                                                       },
+                                   "graph":  {
+                                                 "level":  "degraded",
+                                                 "summary":  "5 services are degraded: data, navigation, savedObjects and 2 other(s)",
+                                                 "detail":  "See the status page for more information",
+                                                 "meta":  {
+                                                              "affectedServices":  [
+                                                                                       "data",
+                                                                                       "navigation",
+                                                                                       "savedObjects",
+                                                                                       "unifiedSearch",
+                                                                                       "savedObjectsManagement"
+                                                                                   ]
+                                                          }
+                                             },
+                                   "kibanaOverview":  {
+                                                          "level":  "degraded",
+                                                          "summary":  "2 services are degraded: navigation, dataViewEditor",
+                                                          "detail":  "See the status page for more information",
+                                                          "meta":  {
+                                                                       "affectedServices":  [
+                                                                                                "navigation",
+                                                                                                "dataViewEditor"
+                                                                                            ]
+                                                                   }
+                                                      },
+                                   "urlDrilldown":  {
+                                                        "level":  "degraded",
+                                                        "summary":  "2 services are degraded: embeddable, uiActionsEnhanced",
+                                                        "detail":  "See the status page for more information",
+                                                        "meta":  {
+                                                                     "affectedServices":  [
+                                                                                              "embeddable",
+                                                                                              "uiActionsEnhanced"
+                                                                                          ]
+                                                                 }
+                                                    },
+                                   "visualizations":  {
+                                                          "level":  "degraded",
+                                                          "summary":  "11 services are degraded: data, charts, navigation and 8 other(s)",
+                                                          "detail":  "See the status page for more information",
+                                                          "meta":  {
+                                                                       "affectedServices":  [
+                                                                                                "data",
+                                                                                                "charts",
+                                                                                                "navigation",
+                                                                                                "embeddable",
+                                                                                                "savedObjects",
+                                                                                                "presentationUtil",
+                                                                                                "dataViewEditor",
+                                                                                                "unifiedSearch",
+                                                                                                "savedObjectsManagement",
+                                                                                                "savedSearch",
+                                                                                                "savedObjectsTaggingOss"
+                                                                                            ]
+                                                                   }
+                                                      },
+                                   "dashboard":  {
+                                                     "level":  "degraded",
+                                                     "summary":  "12 services are degraded: data, dataViewEditor, embeddable and 9 other(s)",
+                                                     "detail":  "See the status page for more information",
+                                                     "meta":  {
+                                                                  "affectedServices":  [
+                                                                                           "data",
+                                                                                           "dataViewEditor",
+                                                                                           "embeddable",
+                                                                                           "controls",
+                                                                                           "navigation",
+                                                                                           "savedObjects",
+                                                                                           "savedObjectsManagement",
+                                                                                           "presentationUtil",
+                                                                                           "visualizations",
+                                                                                           "unifiedSearch",
+                                                                                           "savedObjectsTaggingOss",
+                                                                                           "taskManager"
+                                                                                       ]
+                                                              }
+                                                 },
+                                   "eventAnnotation":  {
+                                                           "level":  "degraded",
+                                                           "summary":  "5 services are degraded: data, presentationUtil, visualizations and 2 other(s)",
+                                                           "detail":  "See the status page for more information",
+                                                           "meta":  {
+                                                                        "affectedServices":  [
+                                                                                                 "data",
+                                                                                                 "presentationUtil",
+                                                                                                 "visualizations",
+                                                                                                 "unifiedSearch",
+                                                                                                 "savedObjectsTagging"
+                                                                                             ]
+                                                                    }
+                                                       },
+                                   "expressionGauge":  {
+                                                           "level":  "degraded",
+                                                           "summary":  "4 services are degraded: charts, visualizations, presentationUtil and 1 other(s)",
+                                                           "detail":  "See the status page for more information",
+                                                           "meta":  {
+                                                                        "affectedServices":  [
+                                                                                                 "charts",
+                                                                                                 "visualizations",
+                                                                                                 "presentationUtil",
+                                                                                                 "data"
+                                                                                             ]
+                                                                    }
+                                                       },
+                                   "expressionHeatmap":  {
+                                                             "level":  "degraded",
+                                                             "summary":  "4 services are degraded: charts, visualizations, presentationUtil and 1 other(s)",
+                                                             "detail":  "See the status page for more information",
+                                                             "meta":  {
+                                                                          "affectedServices":  [
+                                                                                                   "charts",
+                                                                                                   "visualizations",
+                                                                                                   "presentationUtil",
+                                                                                                   "data"
+                                                                                               ]
+                                                                      }
+                                                         },
+                                   "expressionLegacyMetricVis":  {
+                                                                     "level":  "degraded",
+                                                                     "summary":  "4 services are degraded: charts, visualizations, presentationUtil and 1 other(s)",
+                                                                     "detail":  "See the status page for more information",
+                                                                     "meta":  {
+                                                                                  "affectedServices":  [
+                                                                                                           "charts",
+                                                                                                           "visualizations",
+                                                                                                           "presentationUtil",
+                                                                                                           "data"
+                                                                                                       ]
+                                                                              }
+                                                                 },
+                                   "expressionMetricVis":  {
+                                                               "level":  "degraded",
+                                                               "summary":  "4 services are degraded: charts, visualizations, presentationUtil and 1 other(s)",
+                                                               "detail":  "See the status page for more information",
+                                                               "meta":  {
+                                                                            "affectedServices":  [
+                                                                                                     "charts",
+                                                                                                     "visualizations",
+                                                                                                     "presentationUtil",
+                                                                                                     "data"
+                                                                                                 ]
+                                                                        }
+                                                           },
+                                   "expressionPartitionVis":  {
+                                                                  "level":  "degraded",
+                                                                  "summary":  "4 services are degraded: charts, data, visualizations and 1 other(s)",
+                                                                  "detail":  "See the status page for more information",
+                                                                  "meta":  {
+                                                                               "affectedServices":  [
+                                                                                                        "charts",
+                                                                                                        "data",
+                                                                                                        "visualizations",
+                                                                                                        "presentationUtil"
+                                                                                                    ]
+                                                                           }
+                                                              },
+                                   "expressionTagcloud":  {
+                                                              "level":  "degraded",
+                                                              "summary":  "4 services are degraded: data, visualizations, charts and 1 other(s)",
+                                                              "detail":  "See the status page for more information",
+                                                              "meta":  {
+                                                                           "affectedServices":  [
+                                                                                                    "data",
+                                                                                                    "visualizations",
+                                                                                                    "charts",
+                                                                                                    "presentationUtil"
+                                                                                                ]
+                                                                       }
+                                                          },
+                                   "visDefaultEditor":  {
+                                                            "level":  "degraded",
+                                                            "summary":  "1 service is degraded: visualizations",
+                                                            "detail":  "See the status page for more information",
+                                                            "meta":  {
+                                                                         "affectedServices":  [
+                                                                                                  "visualizations"
+                                                                                              ]
+                                                                     }
+                                                        },
+                                   "visTypeHeatmap":  {
+                                                          "level":  "degraded",
+                                                          "summary":  "3 services are degraded: charts, data, visualizations",
+                                                          "detail":  "See the status page for more information",
+                                                          "meta":  {
+                                                                       "affectedServices":  [
+                                                                                                "charts",
+                                                                                                "data",
+                                                                                                "visualizations"
+                                                                                            ]
+                                                                   }
+                                                      },
+                                   "visTypeMarkdown":  {
+                                                           "level":  "degraded",
+                                                           "summary":  "1 service is degraded: visualizations",
+                                                           "detail":  "See the status page for more information",
+                                                           "meta":  {
+                                                                        "affectedServices":  [
+                                                                                                 "visualizations"
+                                                                                             ]
+                                                                    }
+                                                       },
+                                   "visTypeMetric":  {
+                                                         "level":  "degraded",
+                                                         "summary":  "3 services are degraded: data, visualizations, charts",
+                                                         "detail":  "See the status page for more information",
+                                                         "meta":  {
+                                                                      "affectedServices":  [
+                                                                                               "data",
+                                                                                               "visualizations",
+                                                                                               "charts"
+                                                                                           ]
+                                                                  }
+                                                     },
+                                   "visTypeTable":  {
+                                                        "level":  "degraded",
+                                                        "summary":  "1 service is degraded: visualizations",
+                                                        "detail":  "See the status page for more information",
+                                                        "meta":  {
+                                                                     "affectedServices":  [
+                                                                                              "visualizations"
+                                                                                          ]
+                                                                 }
+                                                    },
+                                   "visTypeTagcloud":  {
+                                                           "level":  "degraded",
+                                                           "summary":  "3 services are degraded: data, visualizations, charts",
+                                                           "detail":  "See the status page for more information",
+                                                           "meta":  {
+                                                                        "affectedServices":  [
+                                                                                                 "data",
+                                                                                                 "visualizations",
+                                                                                                 "charts"
+                                                                                             ]
+                                                                    }
+                                                       },
+                                   "visTypeTimelion":  {
+                                                           "level":  "degraded",
+                                                           "summary":  "3 services are degraded: visualizations, data, charts",
+                                                           "detail":  "See the status page for more information",
+                                                           "meta":  {
+                                                                        "affectedServices":  [
+                                                                                                 "visualizations",
+                                                                                                 "data",
+                                                                                                 "charts"
+                                                                                             ]
+                                                                    }
+                                                       },
+                                   "visTypeTimeseries":  {
+                                                             "level":  "degraded",
+                                                             "summary":  "4 services are degraded: charts, data, visualizations and 1 other(s)",
+                                                             "detail":  "See the status page for more information",
+                                                             "meta":  {
+                                                                          "affectedServices":  [
+                                                                                                   "charts",
+                                                                                                   "data",
+                                                                                                   "visualizations",
+                                                                                                   "unifiedSearch"
+                                                                                               ]
+                                                                      }
+                                                         },
+                                   "visTypeVega":  {
+                                                       "level":  "degraded",
+                                                       "summary":  "2 services are degraded: data, visualizations",
+                                                       "detail":  "See the status page for more information",
+                                                       "meta":  {
+                                                                    "affectedServices":  [
+                                                                                             "data",
+                                                                                             "visualizations"
+                                                                                         ]
+                                                                }
+                                                   },
+                                   "visTypeVislib":  {
+                                                         "level":  "degraded",
+                                                         "summary":  "3 services are degraded: charts, data, visualizations",
+                                                         "detail":  "See the status page for more information",
+                                                         "meta":  {
+                                                                      "affectedServices":  [
+                                                                                               "charts",
+                                                                                               "data",
+                                                                                               "visualizations"
+                                                                                           ]
+                                                                  }
+                                                     },
+                                   "visTypeXy":  {
+                                                     "level":  "degraded",
+                                                     "summary":  "3 services are degraded: charts, visualizations, data",
+                                                     "detail":  "See the status page for more information",
+                                                     "meta":  {
+                                                                  "affectedServices":  [
+                                                                                           "charts",
+                                                                                           "visualizations",
+                                                                                           "data"
+                                                                                       ]
+                                                              }
+                                                 },
+                                   "dashboardEnhanced":  {
+                                                             "level":  "degraded",
+                                                             "summary":  "5 services are degraded: dashboard, data, embeddable and 2 other(s)",
+                                                             "detail":  "See the status page for more information",
+                                                             "meta":  {
+                                                                          "affectedServices":  [
+                                                                                                   "dashboard",
+                                                                                                   "data",
+                                                                                                   "embeddable",
+                                                                                                   "uiActionsEnhanced",
+                                                                                                   "unifiedSearch"
+                                                                                               ]
+                                                                      }
+                                                         },
+                                   "expressionXY":  {
+                                                        "level":  "degraded",
+                                                        "summary":  "4 services are degraded: charts, data, eventAnnotation and 1 other(s)",
+                                                        "detail":  "See the status page for more information",
+                                                        "meta":  {
+                                                                     "affectedServices":  [
+                                                                                              "charts",
+                                                                                              "data",
+                                                                                              "eventAnnotation",
+                                                                                              "visualizations"
+                                                                                          ]
+                                                                 }
+                                                    },
+                                   "inputControlVis":  {
+                                                           "level":  "degraded",
+                                                           "summary":  "4 services are degraded: data, visDefaultEditor, visualizations and 1 other(s)",
+                                                           "detail":  "See the status page for more information",
+                                                           "meta":  {
+                                                                        "affectedServices":  [
+                                                                                                 "data",
+                                                                                                 "visDefaultEditor",
+                                                                                                 "visualizations",
+                                                                                                 "unifiedSearch"
+                                                                                             ]
+                                                                    }
+                                                       },
+                                   "triggersActionsUi":  {
+                                                             "level":  "degraded",
+                                                             "summary":  "7 services are degraded: charts, data, savedObjects and 4 other(s)",
+                                                             "detail":  "See the status page for more information",
+                                                             "meta":  {
+                                                                          "affectedServices":  [
+                                                                                                   "charts",
+                                                                                                   "data",
+                                                                                                   "savedObjects",
+                                                                                                   "unifiedSearch",
+                                                                                                   "dataViewEditor",
+                                                                                                   "actions",
+                                                                                                   "dashboard"
+                                                                                               ]
+                                                                      }
+                                                         },
+                                   "visTypeGauge":  {
+                                                        "level":  "degraded",
+                                                        "summary":  "4 services are degraded: charts, data, visualizations and 1 other(s)",
+                                                        "detail":  "See the status page for more information",
+                                                        "meta":  {
+                                                                     "affectedServices":  [
+                                                                                              "charts",
+                                                                                              "data",
+                                                                                              "visualizations",
+                                                                                              "expressionGauge"
+                                                                                          ]
+                                                                 }
+                                                    },
+                                   "visTypePie":  {
+                                                      "level":  "degraded",
+                                                      "summary":  "4 services are degraded: charts, data, visualizations and 1 other(s)",
+                                                      "detail":  "See the status page for more information",
+                                                      "meta":  {
+                                                                   "affectedServices":  [
+                                                                                            "charts",
+                                                                                            "data",
+                                                                                            "visualizations",
+                                                                                            "expressionPartitionVis"
+                                                                                        ]
+                                                               }
+                                                  },
+                                   "lens":  {
+                                                "level":  "degraded",
+                                                "summary":  "21 services are degraded: data, charts, navigation and 18 other(s)",
+                                                "detail":  "See the status page for more information",
+                                                "meta":  {
+                                                             "affectedServices":  [
+                                                                                      "data",
+                                                                                      "charts",
+                                                                                      "navigation",
+                                                                                      "visualizations",
+                                                                                      "dashboard",
+                                                                                      "uiActionsEnhanced",
+                                                                                      "embeddable",
+                                                                                      "presentationUtil",
+                                                                                      "dataViewFieldEditor",
+                                                                                      "dataViewEditor",
+                                                                                      "expressionGauge",
+                                                                                      "expressionMetricVis",
+                                                                                      "expressionHeatmap",
+                                                                                      "expressionXY",
+                                                                                      "expressionTagcloud",
+                                                                                      "eventAnnotation",
+                                                                                      "unifiedSearch",
+                                                                                      "expressionLegacyMetricVis",
+                                                                                      "expressionPartitionVis",
+                                                                                      "taskManager",
+                                                                                      "savedObjectsTagging"
+                                                                                  ]
+                                                         }
+                                            },
+                                   "links":  {
+                                                 "level":  "degraded",
+                                                 "summary":  "5 services are degraded: dashboard, embeddable, presentationUtil and 2 other(s)",
+                                                 "detail":  "See the status page for more information",
+                                                 "meta":  {
+                                                              "affectedServices":  [
+                                                                                       "dashboard",
+                                                                                       "embeddable",
+                                                                                       "presentationUtil",
+                                                                                       "uiActionsEnhanced",
+                                                                                       "triggersActionsUi"
+                                                                                   ]
+                                                          }
+                                             },
+                                   "ruleRegistry":  {
+                                                        "level":  "degraded",
+                                                        "summary":  "3 services are degraded: data, triggersActionsUi, security",
+                                                        "detail":  "See the status page for more information",
+                                                        "meta":  {
+                                                                     "affectedServices":  [
+                                                                                              "data",
+                                                                                              "triggersActionsUi",
+                                                                                              "security"
+                                                                                          ]
+                                                                 }
+                                                    },
+                                   "stackAlerts":  {
+                                                       "level":  "degraded",
+                                                       "summary":  "4 services are degraded: unifiedSearch, triggersActionsUi, savedObjects and 1 other(s)",
+                                                       "detail":  "See the status page for more information",
+                                                       "meta":  {
+                                                                    "affectedServices":  [
+                                                                                             "unifiedSearch",
+                                                                                             "triggersActionsUi",
+                                                                                             "savedObjects",
+                                                                                             "data"
+                                                                                         ]
+                                                                }
+                                                   },
+                                   "stackConnectors":  {
+                                                           "level":  "degraded",
+                                                           "summary":  "2 services are degraded: actions, triggersActionsUi",
+                                                           "detail":  "See the status page for more information",
+                                                           "meta":  {
+                                                                        "affectedServices":  [
+                                                                                                 "actions",
+                                                                                                 "triggersActionsUi"
+                                                                                             ]
+                                                                    }
+                                                       },
+                                   "transform":  {
+                                                     "level":  "degraded",
+                                                     "summary":  "8 services are degraded: data, savedSearch, triggersActionsUi and 5 other(s)",
+                                                     "detail":  "See the status page for more information",
+                                                     "meta":  {
+                                                                  "affectedServices":  [
+                                                                                           "data",
+                                                                                           "savedSearch",
+                                                                                           "triggersActionsUi",
+                                                                                           "unifiedSearch",
+                                                                                           "charts",
+                                                                                           "savedObjectsManagement",
+                                                                                           "dataViewEditor",
+                                                                                           "security"
+                                                                                       ]
+                                                              }
+                                                 },
+                                   "cases":  {
+                                                 "level":  "degraded",
+                                                 "summary":  "10 services are degraded: actions, data, embeddable and 7 other(s)",
+                                                 "detail":  "See the status page for more information",
+                                                 "meta":  {
+                                                              "affectedServices":  [
+                                                                                       "actions",
+                                                                                       "data",
+                                                                                       "embeddable",
+                                                                                       "lens",
+                                                                                       "triggersActionsUi",
+                                                                                       "security",
+                                                                                       "notifications",
+                                                                                       "ruleRegistry",
+                                                                                       "files",
+                                                                                       "taskManager"
+                                                                                   ]
+                                                          }
+                                             },
+                                   "discover":  {
+                                                    "level":  "degraded",
+                                                    "summary":  "14 services are degraded: charts, data, embeddable and 11 other(s)",
+                                                    "detail":  "See the status page for more information",
+                                                    "meta":  {
+                                                                 "affectedServices":  [
+                                                                                          "charts",
+                                                                                          "data",
+                                                                                          "embeddable",
+                                                                                          "navigation",
+                                                                                          "savedObjects",
+                                                                                          "savedObjectsManagement",
+                                                                                          "savedSearch",
+                                                                                          "dataViewFieldEditor",
+                                                                                          "dataViewEditor",
+                                                                                          "unifiedDocViewer",
+                                                                                          "unifiedSearch",
+                                                                                          "triggersActionsUi",
+                                                                                          "savedObjectsTaggingOss",
+                                                                                          "lens"
+                                                                                      ]
+                                                             }
+                                                },
+                                   "eventAnnotationListing":  {
+                                                                  "level":  "degraded",
+                                                                  "summary":  "8 services are degraded: savedObjectsManagement, eventAnnotation, data and 5 other(s)",
+                                                                  "detail":  "See the status page for more information",
+                                                                  "meta":  {
+                                                                               "affectedServices":  [
+                                                                                                        "savedObjectsManagement",
+                                                                                                        "eventAnnotation",
+                                                                                                        "data",
+                                                                                                        "presentationUtil",
+                                                                                                        "visualizations",
+                                                                                                        "unifiedSearch",
+                                                                                                        "savedObjectsTagging",
+                                                                                                        "lens"
+                                                                                                    ]
+                                                                           }
+                                                              },
+                                   "maps":  {
+                                                "level":  "degraded",
+                                                "summary":  "14 services are degraded: controls, unifiedSearch, lens and 11 other(s)",
+                                                "detail":  "See the status page for more information",
+                                                "meta":  {
+                                                             "affectedServices":  [
+                                                                                      "controls",
+                                                                                      "unifiedSearch",
+                                                                                      "lens",
+                                                                                      "data",
+                                                                                      "fileUpload",
+                                                                                      "navigation",
+                                                                                      "visualizations",
+                                                                                      "dashboard",
+                                                                                      "embeddable",
+                                                                                      "savedObjects",
+                                                                                      "presentationUtil",
+                                                                                      "savedObjectsTagging",
+                                                                                      "charts",
+                                                                                      "security"
+                                                                                  ]
+                                                         }
+                                            },
+                                   "aiops":  {
+                                                 "level":  "degraded",
+                                                 "summary":  "8 services are degraded: charts, data, lens and 5 other(s)",
+                                                 "detail":  "See the status page for more information",
+                                                 "meta":  {
+                                                              "affectedServices":  [
+                                                                                       "charts",
+                                                                                       "data",
+                                                                                       "lens",
+                                                                                       "embeddable",
+                                                                                       "presentationUtil",
+                                                                                       "dashboard",
+                                                                                       "unifiedSearch",
+                                                                                       "cases"
+                                                                                   ]
+                                                          }
+                                             },
+                                   "dataVisualizer":  {
+                                                          "level":  "degraded",
+                                                          "summary":  "11 services are degraded: data, embeddable, discover and 8 other(s)",
+                                                          "detail":  "See the status page for more information",
+                                                          "meta":  {
+                                                                       "affectedServices":  [
+                                                                                                "data",
+                                                                                                "embeddable",
+                                                                                                "discover",
+                                                                                                "fileUpload",
+                                                                                                "charts",
+                                                                                                "unifiedSearch",
+                                                                                                "savedSearch",
+                                                                                                "security",
+                                                                                                "maps",
+                                                                                                "lens",
+                                                                                                "dataViewFieldEditor"
+                                                                                            ]
+                                                                   }
+                                                      },
+                                   "discoverEnhanced":  {
+                                                            "level":  "degraded",
+                                                            "summary":  "2 services are degraded: embeddable, discover",
+                                                            "detail":  "See the status page for more information",
+                                                            "meta":  {
+                                                                         "affectedServices":  [
+                                                                                                  "embeddable",
+                                                                                                  "discover"
+                                                                                              ]
+                                                                     }
+                                                        },
+                                   "observabilityShared":  {
+                                                               "level":  "degraded",
+                                                               "summary":  "2 services are degraded: cases, embeddable",
+                                                               "detail":  "See the status page for more information",
+                                                               "meta":  {
+                                                                            "affectedServices":  [
+                                                                                                     "cases",
+                                                                                                     "embeddable"
+                                                                                                 ]
+                                                                        }
+                                                           },
+                                   "reporting":  {
+                                                     "level":  "degraded",
+                                                     "summary":  "5 services are degraded: data, discover, taskManager and 2 other(s)",
+                                                     "detail":  "See the status page for more information",
+                                                     "meta":  {
+                                                                  "affectedServices":  [
+                                                                                           "data",
+                                                                                           "discover",
+                                                                                           "taskManager",
+                                                                                           "embeddable",
+                                                                                           "security"
+                                                                                       ]
+                                                              }
+                                                 },
+                                   "threatIntelligence":  {
+                                                              "level":  "degraded",
+                                                              "summary":  "4 services are degraded: cases, data, navigation and 1 other(s)",
+                                                              "detail":  "See the status page for more information",
+                                                              "meta":  {
+                                                                           "affectedServices":  [
+                                                                                                    "cases",
+                                                                                                    "data",
+                                                                                                    "navigation",
+                                                                                                    "triggersActionsUi"
+                                                                                                ]
+                                                                       }
+                                                          },
+                                   "timelines":  {
+                                                     "level":  "degraded",
+                                                     "summary":  "3 services are degraded: cases, data, security",
+                                                     "detail":  "See the status page for more information",
+                                                     "meta":  {
+                                                                  "affectedServices":  [
+                                                                                           "cases",
+                                                                                           "data",
+                                                                                           "security"
+                                                                                       ]
+                                                              }
+                                                 },
+                                   "canvas":  {
+                                                  "level":  "degraded",
+                                                  "summary":  "13 services are degraded: charts, data, embeddable and 10 other(s)",
+                                                  "detail":  "See the status page for more information",
+                                                  "meta":  {
+                                                               "affectedServices":  [
+                                                                                        "charts",
+                                                                                        "data",
+                                                                                        "embeddable",
+                                                                                        "expressionError",
+                                                                                        "expressionImage",
+                                                                                        "expressionMetric",
+                                                                                        "expressionRepeatImage",
+                                                                                        "expressionRevealImage",
+                                                                                        "expressionShape",
+                                                                                        "presentationUtil",
+                                                                                        "visualizations",
+                                                                                        "reporting",
+                                                                                        "savedObjects"
+                                                                                    ]
+                                                           }
+                                              },
+                                   "cloudSecurityPosture":  {
+                                                                "level":  "degraded",
+                                                                "summary":  "7 services are degraded: navigation, data, unifiedSearch and 4 other(s)",
+                                                                "detail":  "See the status page for more information",
+                                                                "meta":  {
+                                                                             "affectedServices":  [
+                                                                                                      "navigation",
+                                                                                                      "data",
+                                                                                                      "unifiedSearch",
+                                                                                                      "taskManager",
+                                                                                                      "security",
+                                                                                                      "charts",
+                                                                                                      "discover"
+                                                                                                  ]
+                                                                         }
+                                                            },
+                                   "indexManagement":  {
+                                                           "level":  "degraded",
+                                                           "summary":  "1 service is degraded: security",
+                                                           "detail":  "See the status page for more information",
+                                                           "meta":  {
+                                                                        "affectedServices":  [
+                                                                                                 "security"
+                                                                                             ]
+                                                                    }
+                                                       },
+                                   "logExplorer":  {
+                                                       "level":  "degraded",
+                                                       "summary":  "4 services are degraded: data, discover, controls and 1 other(s)",
+                                                       "detail":  "See the status page for more information",
+                                                       "meta":  {
+                                                                    "affectedServices":  [
+                                                                                             "data",
+                                                                                             "discover",
+                                                                                             "controls",
+                                                                                             "embeddable"
+                                                                                         ]
+                                                                }
+                                                   },
+                                   "ml":  {
+                                              "level":  "degraded",
+                                              "summary":  "19 services are degraded: aiops, charts, data and 16 other(s)",
+                                              "detail":  "See the status page for more information",
+                                              "meta":  {
+                                                           "affectedServices":  [
+                                                                                    "aiops",
+                                                                                    "charts",
+                                                                                    "data",
+                                                                                    "dataViewEditor",
+                                                                                    "dataVisualizer",
+                                                                                    "discover",
+                                                                                    "embeddable",
+                                                                                    "lens",
+                                                                                    "taskManager",
+                                                                                    "triggersActionsUi",
+                                                                                    "unifiedSearch",
+                                                                                    "savedObjectsManagement",
+                                                                                    "savedSearch",
+                                                                                    "presentationUtil",
+                                                                                    "dashboard",
+                                                                                    "licenseManagement",
+                                                                                    "maps",
+                                                                                    "security",
+                                                                                    "cases"
+                                                                                ]
+                                                       }
+                                          },
+                                   "observabilityAIAssistant":  {
+                                                                    "level":  "degraded",
+                                                                    "summary":  "7 services are degraded: actions, lens, observabilityShared and 4 other(s)",
+                                                                    "detail":  "See the status page for more information",
+                                                                    "meta":  {
+                                                                                 "affectedServices":  [
+                                                                                                          "actions",
+                                                                                                          "lens",
+                                                                                                          "observabilityShared",
+                                                                                                          "ruleRegistry",
+                                                                                                          "security",
+                                                                                                          "taskManager",
+                                                                                                          "triggersActionsUi"
+                                                                                                      ]
+                                                                             }
+                                                                },
+                                   "osquery":  {
+                                                   "level":  "degraded",
+                                                   "summary":  "11 services are degraded: actions, data, discover and 8 other(s)",
+                                                   "detail":  "See the status page for more information",
+                                                   "meta":  {
+                                                                "affectedServices":  [
+                                                                                         "actions",
+                                                                                         "data",
+                                                                                         "discover",
+                                                                                         "navigation",
+                                                                                         "taskManager",
+                                                                                         "triggersActionsUi",
+                                                                                         "ruleRegistry",
+                                                                                         "security",
+                                                                                         "lens",
+                                                                                         "telemetry",
+                                                                                         "cases"
+                                                                                     ]
+                                                            }
+                                               },
+                                   "sessionView":  {
+                                                       "level":  "degraded",
+                                                       "summary":  "3 services are degraded: data, timelines, ruleRegistry",
+                                                       "detail":  "See the status page for more information",
+                                                       "meta":  {
+                                                                    "affectedServices":  [
+                                                                                             "data",
+                                                                                             "timelines",
+                                                                                             "ruleRegistry"
+                                                                                         ]
+                                                                }
+                                                   },
+                                   "elasticAssistant":  {
+                                                            "level":  "degraded",
+                                                            "summary":  "3 services are degraded: actions, data, ml",
+                                                            "detail":  "See the status page for more information",
+                                                            "meta":  {
+                                                                         "affectedServices":  [
+                                                                                                  "actions",
+                                                                                                  "data",
+                                                                                                  "ml"
+                                                                                              ]
+                                                                     }
+                                                        },
+                                   "exploratoryView":  {
+                                                           "level":  "degraded",
+                                                           "summary":  "12 services are degraded: cases, charts, data and 9 other(s)",
+                                                           "detail":  "See the status page for more information",
+                                                           "meta":  {
+                                                                        "affectedServices":  [
+                                                                                                 "cases",
+                                                                                                 "charts",
+                                                                                                 "data",
+                                                                                                 "files",
+                                                                                                 "lens",
+                                                                                                 "observabilityShared",
+                                                                                                 "security",
+                                                                                                 "triggersActionsUi",
+                                                                                                 "unifiedSearch",
+                                                                                                 "observabilityAIAssistant",
+                                                                                                 "discover",
+                                                                                                 "embeddable"
+                                                                                             ]
+                                                                    }
+                                                       },
+                                   "indexLifecycleManagement":  {
+                                                                    "level":  "degraded",
+                                                                    "summary":  "1 service is degraded: indexManagement",
+                                                                    "detail":  "See the status page for more information",
+                                                                    "meta":  {
+                                                                                 "affectedServices":  [
+                                                                                                          "indexManagement"
+                                                                                                      ]
+                                                                             }
+                                                                },
+                                   "kubernetesSecurity":  {
+                                                              "level":  "degraded",
+                                                              "summary":  "4 services are degraded: data, timelines, ruleRegistry and 1 other(s)",
+                                                              "detail":  "See the status page for more information",
+                                                              "meta":  {
+                                                                           "affectedServices":  [
+                                                                                                    "data",
+                                                                                                    "timelines",
+                                                                                                    "ruleRegistry",
+                                                                                                    "sessionView"
+                                                                                                ]
+                                                                       }
+                                                          },
+                                   "logsShared":  {
+                                                      "level":  "degraded",
+                                                      "summary":  "3 services are degraded: data, observabilityShared, observabilityAIAssistant",
+                                                      "detail":  "See the status page for more information",
+                                                      "meta":  {
+                                                                   "affectedServices":  [
+                                                                                            "data",
+                                                                                            "observabilityShared",
+                                                                                            "observabilityAIAssistant"
+                                                                                        ]
+                                                               }
+                                                  },
+                                   "observabilityLogExplorer":  {
+                                                                    "level":  "degraded",
+                                                                    "summary":  "4 services are degraded: data, discover, logExplorer and 1 other(s)",
+                                                                    "detail":  "See the status page for more information",
+                                                                    "meta":  {
+                                                                                 "affectedServices":  [
+                                                                                                          "data",
+                                                                                                          "discover",
+                                                                                                          "logExplorer",
+                                                                                                          "observabilityShared"
+                                                                                                      ]
+                                                                             }
+                                                                },
+                                   "remoteClusters":  {
+                                                          "level":  "degraded",
+                                                          "summary":  "1 service is degraded: indexManagement",
+                                                          "detail":  "See the status page for more information",
+                                                          "meta":  {
+                                                                       "affectedServices":  [
+                                                                                                "indexManagement"
+                                                                                            ]
+                                                                   }
+                                                      },
+                                   "rollup":  {
+                                                  "level":  "degraded",
+                                                  "summary":  "2 services are degraded: data, indexManagement",
+                                                  "detail":  "See the status page for more information",
+                                                  "meta":  {
+                                                               "affectedServices":  [
+                                                                                        "data",
+                                                                                        "indexManagement"
+                                                                                    ]
+                                                           }
+                                              },
+                                   "textBasedLanguages":  {
+                                                              "level":  "degraded",
+                                                              "summary":  "2 services are degraded: data, indexManagement",
+                                                              "detail":  "See the status page for more information",
+                                                              "meta":  {
+                                                                           "affectedServices":  [
+                                                                                                    "data",
+                                                                                                    "indexManagement"
+                                                                                                ]
+                                                                       }
+                                                          },
+                                   "cloudDefend":  {
+                                                       "level":  "degraded",
+                                                       "summary":  "5 services are degraded: navigation, data, unifiedSearch and 2 other(s)",
+                                                       "detail":  "See the status page for more information",
+                                                       "meta":  {
+                                                                    "affectedServices":  [
+                                                                                             "navigation",
+                                                                                             "data",
+                                                                                             "unifiedSearch",
+                                                                                             "security",
+                                                                                             "kubernetesSecurity"
+                                                                                         ]
+                                                                }
+                                                   },
+                                   "crossClusterReplication":  {
+                                                                   "level":  "degraded",
+                                                                   "summary":  "2 services are degraded: remoteClusters, indexManagement",
+                                                                   "detail":  "See the status page for more information",
+                                                                   "meta":  {
+                                                                                "affectedServices":  [
+                                                                                                         "remoteClusters",
+                                                                                                         "indexManagement"
+                                                                                                     ]
+                                                                            }
+                                                               },
+                                   "enterpriseSearch":  {
+                                                            "level":  "degraded",
+                                                            "summary":  "8 services are degraded: security, data, discover and 5 other(s)",
+                                                            "detail":  "See the status page for more information",
+                                                            "meta":  {
+                                                                         "affectedServices":  [
+                                                                                                  "security",
+                                                                                                  "data",
+                                                                                                  "discover",
+                                                                                                  "charts",
+                                                                                                  "logsShared",
+                                                                                                  "lens",
+                                                                                                  "embeddable",
+                                                                                                  "ml"
+                                                                                              ]
+                                                                     }
+                                                        },
+                                   "observability":  {
+                                                         "level":  "degraded",
+                                                         "summary":  "18 services are degraded: aiops, cases, charts and 15 other(s)",
+                                                         "detail":  "See the status page for more information",
+                                                         "meta":  {
+                                                                      "affectedServices":  [
+                                                                                               "aiops",
+                                                                                               "cases",
+                                                                                               "charts",
+                                                                                               "data",
+                                                                                               "dataViewEditor",
+                                                                                               "embeddable",
+                                                                                               "exploratoryView",
+                                                                                               "files",
+                                                                                               "lens",
+                                                                                               "observabilityShared",
+                                                                                               "observabilityAIAssistant",
+                                                                                               "ruleRegistry",
+                                                                                               "triggersActionsUi",
+                                                                                               "security",
+                                                                                               "unifiedSearch",
+                                                                                               "visualizations",
+                                                                                               "dashboard",
+                                                                                               "discover"
+                                                                                           ]
+                                                                  }
+                                                     },
+                                   "infra":  {
+                                                 "level":  "degraded",
+                                                 "summary":  "19 services are degraded: aiops, cases, charts and 16 other(s)",
+                                                 "detail":  "See the status page for more information",
+                                                 "meta":  {
+                                                              "affectedServices":  [
+                                                                                       "aiops",
+                                                                                       "cases",
+                                                                                       "charts",
+                                                                                       "data",
+                                                                                       "dataViewEditor",
+                                                                                       "discover",
+                                                                                       "embeddable",
+                                                                                       "lens",
+                                                                                       "logsShared",
+                                                                                       "observability",
+                                                                                       "observabilityAIAssistant",
+                                                                                       "observabilityShared",
+                                                                                       "ruleRegistry",
+                                                                                       "security",
+                                                                                       "triggersActionsUi",
+                                                                                       "unifiedSearch",
+                                                                                       "visTypeTimeseries",
+                                                                                       "ml",
+                                                                                       "osquery"
+                                                                                   ]
+                                                          }
+                                             },
+                                   "observabilityOnboarding":  {
+                                                                   "level":  "degraded",
+                                                                   "summary":  "4 services are degraded: data, observability, observabilityShared and 1 other(s)",
+                                                                   "detail":  "See the status page for more information",
+                                                                   "meta":  {
+                                                                                "affectedServices":  [
+                                                                                                         "data",
+                                                                                                         "observability",
+                                                                                                         "observabilityShared",
+                                                                                                         "discover"
+                                                                                                     ]
+                                                                            }
+                                                               },
+                                   "securitySolution":  {
+                                                            "level":  "degraded",
+                                                            "summary":  "37 services are degraded: actions, cases, cloudDefend and 34 other(s)",
+                                                            "detail":  "See the status page for more information",
+                                                            "meta":  {
+                                                                         "affectedServices":  [
+                                                                                                  "actions",
+                                                                                                  "cases",
+                                                                                                  "cloudDefend",
+                                                                                                  "cloudSecurityPosture",
+                                                                                                  "dashboard",
+                                                                                                  "data",
+                                                                                                  "discover",
+                                                                                                  "ecsDataQualityDashboard",
+                                                                                                  "elasticAssistant",
+                                                                                                  "embeddable",
+                                                                                                  "kubernetesSecurity",
+                                                                                                  "lens",
+                                                                                                  "maps",
+                                                                                                  "navigation",
+                                                                                                  "ruleRegistry",
+                                                                                                  "sessionView",
+                                                                                                  "taskManager",
+                                                                                                  "threatIntelligence",
+                                                                                                  "timelines",
+                                                                                                  "triggersActionsUi",
+                                                                                                  "unifiedSearch",
+                                                                                                  "files",
+                                                                                                  "controls",
+                                                                                                  "dataViewEditor",
+                                                                                                  "savedObjectsManagement",
+                                                                                                  "stackConnectors",
+                                                                                                  "notifications",
+                                                                                                  "savedObjects",
+                                                                                                  "savedSearch",
+                                                                                                  "encryptedSavedObjects",
+                                                                                                  "ml",
+                                                                                                  "security",
+                                                                                                  "lists",
+                                                                                                  "telemetry",
+                                                                                                  "dataViewFieldEditor",
+                                                                                                  "osquery",
+                                                                                                  "savedObjectsTaggingOss"
+                                                                                              ]
+                                                                     }
+                                                        },
+                                   "synthetics":  {
+                                                      "level":  "degraded",
+                                                      "summary":  "16 services are degraded: actions, cases, data and 13 other(s)",
+                                                      "detail":  "See the status page for more information",
+                                                      "meta":  {
+                                                                   "affectedServices":  [
+                                                                                            "actions",
+                                                                                            "cases",
+                                                                                            "data",
+                                                                                            "embeddable",
+                                                                                            "discover",
+                                                                                            "encryptedSavedObjects",
+                                                                                            "exploratoryView",
+                                                                                            "observability",
+                                                                                            "observabilityShared",
+                                                                                            "observabilityAIAssistant",
+                                                                                            "ruleRegistry",
+                                                                                            "security",
+                                                                                            "taskManager",
+                                                                                            "triggersActionsUi",
+                                                                                            "ml",
+                                                                                            "telemetry"
+                                                                                        ]
+                                                               }
+                                                  },
+                                   "uptime":  {
+                                                  "level":  "degraded",
+                                                  "summary":  "17 services are degraded: actions, cases, data and 14 other(s)",
+                                                  "detail":  "See the status page for more information",
+                                                  "meta":  {
+                                                               "affectedServices":  [
+                                                                                        "actions",
+                                                                                        "cases",
+                                                                                        "data",
+                                                                                        "embeddable",
+                                                                                        "discover",
+                                                                                        "encryptedSavedObjects",
+                                                                                        "exploratoryView",
+                                                                                        "observability",
+                                                                                        "observabilityShared",
+                                                                                        "observabilityAIAssistant",
+                                                                                        "ruleRegistry",
+                                                                                        "security",
+                                                                                        "taskManager",
+                                                                                        "triggersActionsUi",
+                                                                                        "unifiedSearch",
+                                                                                        "ml",
+                                                                                        "telemetry"
+                                                                                    ]
+                                                           }
+                                              },
+                                   "apm":  {
+                                               "level":  "degraded",
+                                               "summary":  "24 services are degraded: apmDataAccess, data, dashboard and 21 other(s)",
+                                               "detail":  "See the status page for more information",
+                                               "meta":  {
+                                                            "affectedServices":  [
+                                                                                     "apmDataAccess",
+                                                                                     "data",
+                                                                                     "dashboard",
+                                                                                     "controls",
+                                                                                     "embeddable",
+                                                                                     "logsShared",
+                                                                                     "observability",
+                                                                                     "observabilityShared",
+                                                                                     "exploratoryView",
+                                                                                     "ruleRegistry",
+                                                                                     "triggersActionsUi",
+                                                                                     "unifiedSearch",
+                                                                                     "lens",
+                                                                                     "maps",
+                                                                                     "observabilityAIAssistant",
+                                                                                     "actions",
+                                                                                     "cases",
+                                                                                     "charts",
+                                                                                     "discover",
+                                                                                     "infra",
+                                                                                     "ml",
+                                                                                     "security",
+                                                                                     "taskManager",
+                                                                                     "licenseManagement"
+                                                                                 ]
+                                                        }
+                                           },
+                                   "monitoring":  {
+                                                      "level":  "degraded",
+                                                      "summary":  "11 services are degraded: data, navigation, observability and 8 other(s)",
+                                                      "detail":  "See the status page for more information",
+                                                      "meta":  {
+                                                                   "affectedServices":  [
+                                                                                            "data",
+                                                                                            "navigation",
+                                                                                            "observability",
+                                                                                            "observabilityShared",
+                                                                                            "unifiedSearch",
+                                                                                            "infra",
+                                                                                            "logsShared",
+                                                                                            "triggersActionsUi",
+                                                                                            "actions",
+                                                                                            "encryptedSavedObjects",
+                                                                                            "dashboard"
+                                                                                        ]
+                                                               }
+                                                  },
+                                   "securitySolutionEss":  {
+                                                               "level":  "degraded",
+                                                               "summary":  "1 service is degraded: securitySolution",
+                                                               "detail":  "See the status page for more information",
+                                                               "meta":  {
+                                                                            "affectedServices":  [
+                                                                                                     "securitySolution"
+                                                                                                 ]
+                                                                        }
+                                                           },
+                                   "upgradeAssistant":  {
+                                                            "level":  "degraded",
+                                                            "summary":  "4 services are degraded: data, security, infra and 1 other(s)",
+                                                            "detail":  "See the status page for more information",
+                                                            "meta":  {
+                                                                         "affectedServices":  [
+                                                                                                  "data",
+                                                                                                  "security",
+                                                                                                  "infra",
+                                                                                                  "logsShared"
+                                                                                              ]
+                                                                     }
+                                                        },
+                                   "logstash":  {
+                                                    "level":  "degraded",
+                                                    "summary":  "2 services are degraded: monitoring, security",
+                                                    "detail":  "See the status page for more information",
+                                                    "meta":  {
+                                                                 "affectedServices":  [
+                                                                                          "monitoring",
+                                                                                          "security"
+                                                                                      ]
+                                                             }
+                                                },
+                                   "ux":  {
+                                              "level":  "degraded",
+                                              "summary":  "13 services are degraded: data, exploratoryView, triggersActionsUi and 10 other(s)",
+                                              "detail":  "See the status page for more information",
+                                              "meta":  {
+                                                           "affectedServices":  [
+                                                                                    "data",
+                                                                                    "exploratoryView",
+                                                                                    "triggersActionsUi",
+                                                                                    "observabilityShared",
+                                                                                    "observabilityAIAssistant",
+                                                                                    "embeddable",
+                                                                                    "apm",
+                                                                                    "taskManager",
+                                                                                    "actions",
+                                                                                    "observability",
+                                                                                    "security",
+                                                                                    "maps",
+                                                                                    "lens"
+                                                                                ]
+                                                       }
+                                          },
+                                   "alerting":  {
+                                                    "level":  "available",
+                                                    "summary":  "Alerting is (probably) ready"
+                                                },
+                                   "fleet":  {
+                                                 "level":  "available",
+                                                 "summary":  "Fleet is setting up"
+                                             },
+                                   "bfetch":  {
+                                                  "level":  "available",
+                                                  "summary":  "All dependencies are available"
+                                              },
+                                   "contentManagement":  {
+                                                             "level":  "available",
+                                                             "summary":  "All dependencies are available"
+                                                         },
+                                   "customIntegrations":  {
+                                                              "level":  "available",
+                                                              "summary":  "All dependencies are available"
+                                                          },
+                                   "esUiShared":  {
+                                                      "level":  "available",
+                                                      "summary":  "All dependencies are available"
+                                                  },
+                                   "expressions":  {
+                                                       "level":  "available",
+                                                       "summary":  "All dependencies are available"
+                                                   },
+                                   "fieldFormats":  {
+                                                        "level":  "available",
+                                                        "summary":  "All dependencies are available"
+                                                    },
+                                   "ftrApis":  {
+                                                   "level":  "available",
+                                                   "summary":  "All dependencies are available"
+                                               },
+                                   "kibanaReact":  {
+                                                       "level":  "available",
+                                                       "summary":  "All dependencies are available"
+                                                   },
+                                   "kibanaUtils":  {
+                                                       "level":  "available",
+                                                       "summary":  "All dependencies are available"
+                                                   },
+                                   "licenseApiGuard":  {
+                                                           "level":  "available",
+                                                           "summary":  "All dependencies are available"
+                                                       },
+                                   "metricsDataAccess":  {
+                                                             "level":  "available",
+                                                             "summary":  "All dependencies are available"
+                                                         },
+                                   "monitoringCollection":  {
+                                                                "level":  "available",
+                                                                "summary":  "All dependencies are available"
+                                                            },
+                                   "noDataPage":  {
+                                                      "level":  "available",
+                                                      "summary":  "All dependencies are available"
+                                                  },
+                                   "runtimeFields":  {
+                                                         "level":  "available",
+                                                         "summary":  "All dependencies are available"
+                                                     },
+                                   "savedObjectsFinder":  {
+                                                              "level":  "available",
+                                                              "summary":  "All dependencies are available"
+                                                          },
+                                   "screenshotMode":  {
+                                                          "level":  "available",
+                                                          "summary":  "All dependencies are available"
+                                                      },
+                                   "share":  {
+                                                 "level":  "available",
+                                                 "summary":  "All dependencies are available"
+                                             },
+                                   "translations":  {
+                                                        "level":  "available",
+                                                        "summary":  "All dependencies are available"
+                                                    },
+                                   "unifiedHistogram":  {
+                                                            "level":  "available",
+                                                            "summary":  "All dependencies are available"
+                                                        },
+                                   "urlForwarding":  {
+                                                         "level":  "available",
+                                                         "summary":  "All dependencies are available"
+                                                     },
+                                   "devTools":  {
+                                                    "level":  "available",
+                                                    "summary":  "All dependencies are available"
+                                                },
+                                   "inspector":  {
+                                                     "level":  "available",
+                                                     "summary":  "All dependencies are available"
+                                                 },
+                                   "newsfeed":  {
+                                                    "level":  "available",
+                                                    "summary":  "All dependencies are available"
+                                                },
+                                   "usageCollection":  {
+                                                           "level":  "available",
+                                                           "summary":  "All dependencies are available"
+                                                       },
+                                   "cloud":  {
+                                                 "level":  "available",
+                                                 "summary":  "All dependencies are available"
+                                             },
+                                   "dataViews":  {
+                                                     "level":  "available",
+                                                     "summary":  "All dependencies are available"
+                                                 },
+                                   "kibanaUsageCollection":  {
+                                                                 "level":  "available",
+                                                                 "summary":  "All dependencies are available"
+                                                             },
+                                   "telemetryCollectionManager":  {
+                                                                      "level":  "available",
+                                                                      "summary":  "All dependencies are available"
+                                                                  },
+                                   "screenshotting":  {
+                                                          "level":  "available",
+                                                          "summary":  "All dependencies are available"
+                                                      },
+                                   "telemetryCollectionXpack":  {
+                                                                    "level":  "available",
+                                                                    "summary":  "All dependencies are available"
+                                                                },
+                                   "uiActions":  {
+                                                     "level":  "available",
+                                                     "summary":  "All dependencies are available"
+                                                 },
+                                   "taskManager":  {
+                                                       "level":  "degraded",
+                                                       "summary":  "Task Manager is unhealthy - Reason: setting HealthStatus.Error because of expired hot timestamps"
+                                                   }
+                               }
+               },
+    "metrics":  {
+                    "last_updated":  "2026-12-17T00:09:41.035Z",
+                    "collection_interval_in_millis":  5000,
+                    "os":  {
+                               "platform":  "linux",
+                               "platformRelease":  "linux-6.18.58.1-microsoft-standard-WSL2",
+                               "load":  {
+                                            "1m":  0.06,
+                                            "5m":  0.14,
+                                            "15m":  0.3
+                                        },
+                               "memory":  {
+                                              "total_in_bytes":  8330461184,
+                                              "free_in_bytes":  4721917952,
+                                              "used_in_bytes":  3608543232
+                                          },
+                               "uptime_in_millis":  6495590,
+                               "distro":  "Ubuntu",
+                               "distroRelease":  "Ubuntu-20.04",
+                               "cpu":  {
+                                           "cfs_quota_micros":  -1,
+                                           "cfs_period_micros":  100000,
+                                           "control_group":  "/",
+                                           "stat":  {
+                                                        "number_of_elapsed_periods":  0,
+                                                        "number_of_times_throttled":  0,
+                                                        "time_throttled_nanos":  0
+                                                    }
+                                       },
+                               "cpuacct":  {
+                                               "control_group":  "/",
+                                               "usage_nanos":  119580183
+                                           }
+                           },
+                    "process":  {
+                                    "memory":  {
+                                                   "heap":  {
+                                                                "total_in_bytes":  438423552,
+                                                                "used_in_bytes":  357713072,
+                                                                "size_limit":  2197815296
+                                                            },
+                                                   "resident_set_size_in_bytes":  559493120
+                                               },
+                                    "pid":  7,
+                                    "event_loop_delay":  10.150780610997964,
+                                    "event_loop_delay_histogram":  {
+                                                                       "min":  9.101312,
+                                                                       "max":  13.115391,
+                                                                       "mean":  10.150780610997964,
+                                                                       "exceeds":  0,
+                                                                       "stddev":  0.2174271415130668,
+                                                                       "fromTimestamp":  "2026-12-17T00:09:36.029Z",
+                                                                       "lastUpdatedAt":  "2026-12-17T00:09:41.033Z",
+                                                                       "percentiles":  {
+                                                                                           "50":  10.133503,
+                                                                                           "75":  10.182655,
+                                                                                           "95":  10.321919,
+                                                                                           "99":  10.665983
+                                                                                       }
+                                                                   },
+                                    "event_loop_utilization":  {
+                                                                   "active":  31.789905999787152,
+                                                                   "idle":  4967.250977999531,
+                                                                   "utilization":  0.006359201042251666
+                                                               },
+                                    "uptime_in_millis":  6440993.576363
+                                },
+                    "processes":  [
+                                      {
+                                          "memory":  {
+                                                         "heap":  {
+                                                                      "total_in_bytes":  438423552,
+                                                                      "used_in_bytes":  357713072,
+                                                                      "size_limit":  2197815296
+                                                                  },
+                                                         "resident_set_size_in_bytes":  559493120
+                                                     },
+                                          "pid":  7,
+                                          "event_loop_delay":  10.150780610997964,
+                                          "event_loop_delay_histogram":  {
+                                                                             "min":  9.101312,
+                                                                             "max":  13.115391,
+                                                                             "mean":  10.150780610997964,
+                                                                             "exceeds":  0,
+                                                                             "stddev":  0.2174271415130668,
+                                                                             "fromTimestamp":  "2026-12-17T00:09:36.029Z",
+                                                                             "lastUpdatedAt":  "2026-12-17T00:09:41.033Z",
+                                                                             "percentiles":  {
+                                                                                                 "50":  10.133503,
+                                                                                                 "75":  10.182655,
+                                                                                                 "95":  10.321919,
+                                                                                                 "99":  10.665983
+                                                                                             }
+                                                                         },
+                                          "event_loop_utilization":  {
+                                                                         "active":  31.789905999787152,
+                                                                         "idle":  4967.250977999531,
+                                                                         "utilization":  0.006359201042251666
+                                                                     },
+                                          "uptime_in_millis":  6440993.576363
+                                      }
+                                  ],
+                    "response_times":  {
+                                           "avg_in_millis":  0,
+                                           "max_in_millis":  0
+                                       },
+                    "concurrent_connections":  0,
+                    "requests":  {
+                                     "disconnects":  0,
+                                     "total":  0,
+                                     "statusCodes":  {
+
+                                                     },
+                                     "status_codes":  {
+
+                                                      }
+                                 },
+                    "elasticsearch_client":  {
+                                                 "totalActiveSockets":  0,
+                                                 "totalIdleSockets":  2,
+                                                 "totalQueuedRequests":  0
+                                             }
+                }
+}

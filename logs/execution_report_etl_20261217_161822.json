@@ -1,0 +1,79 @@
+{
+    "execution_id": "etl_20261217_161822",
+    "start_time": "2026-12-17T16:18:22.472947+00:00",
+    "end_time": "2026-12-17T16:23:19.085476+00:00",
+    "duration_seconds": 296.61,
+    "total_stages": 11,
+    "completed_stages": 7,
+    "failed_stages": 4,
+    "skipped_stages": 0,
+    "stages": [
+        {
+            "stage": "extract_employees",
+            "status": "success",
+            "duration_seconds": 12.55,
+            "timestamp": "2026-12-17T16:18:35.153565+00:00"
+        },
+        {
+            "stage": "extract_skills",
+            "status": "success",
+            "duration_seconds": 21.32,
+            "timestamp": "2026-12-17T16:18:56.481004+00:00"
+        },
+        {
+            "stage": "extract_leaves",
+            "status": "failed",
+            "duration_seconds": 19.12,
+            "timestamp": "2026-12-17T16:19:15.608992+00:00"
+        },
+        {
+            "stage": "extract_attendance",
+            "status": "failed",
+            "duration_seconds": 0.3,
+            "timestamp": "2026-12-17T16:19:15.915705+00:00"
+        },
+        {
+            "stage": "extract_contracts",
+            "status": "failed",
+            "duration_seconds": 0.51,
+            "timestamp": "2026-12-17T16:19:16.438173+00:00"
+        },
+        {
+            "stage": "clean_employees",
+            "status": "success",
+            "duration_seconds": 0.24,
+            "timestamp": "2026-12-17T16:19:16.684806+00:00"
+        },
+        {
+            "stage": "clean_skills",
+            "status": "success",
+            "duration_seconds": 0.2,
+            "timestamp": "2026-12-17T16:19:16.890581+00:00"
+        },
+        {
+            "stage": "clean_leaves",
+            "status": "success",
+            "duration_seconds": 0.27,
+            "timestamp": "2026-12-17T16:19:17.158864+00:00"
+        },
+        {
+            "stage": "clean_attendance",
+            "status": "success",
+            "duration_seconds": 1.12,
+            "timestamp": "2026-12-17T16:19:18.280170+00:00"
+        },
+        {
+            "stage": "clean_contracts",
+            "status": "success",
+            "duration_seconds": 1.01,
+            "timestamp": "2026-12-17T16:19:19.286322+00:00"
+        },
+        {
+            "stage": "pyspark_analytics",
+            "status": "failed",
+            "duration_seconds": 239.78,
+            "timestamp": "2026-12-17T16:23:19.077769+00:00"
+        }
+    ],
+    "overall_status": "FAILED"
+}

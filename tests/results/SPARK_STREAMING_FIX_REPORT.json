@@ -1,0 +1,138 @@
+{
+  "fix_verification_report": {
+    "timestamp": "2026-12-18T23:06:00Z",
+    "status": "FUNCTIONAL_WITH_LIMITATIONS",
+    "summary": "Spark Structured Streaming successfully processes Kafka events but requires periodic restarts due to RPC endpoint errors after each batch"
+  },
+  "root_cause_identified": {
+    "primary_issue": "Spark 3.5.0 RPC endpoint communication failure in local mode",
+    "error_signature": "org.apache.spark.rpc.RpcEndpointNotFoundException: Cannot find endpoint: spark://CoarseGrainedScheduler",
+    "underlying_cause": "Executor heartbeat and BlockManager re-registration failures in Spark local mode after processing batches"
+  },
+  "configuration_changes_applied": {
+    "checkpoint_location": {
+      "old": "/app/streaming/checkpoints/spark_streaming",
+      "new": "/app/streaming/checkpoints/spark_streaming_v2",
+      "reason": "Old checkpoint had corrupted state from previous failed sessions"
+    },
+    "spark_master_mode": {
+      "old": "local[*]",
+      "new": "local[1]",
+      "reason": "Attempt to reduce RPC communication by using single executor thread"
+    },
+    "removed_configurations": [
+      "spark.driver.host=spark-streaming",
+      "spark.driver.bindAddress=0.0.0.0"
+    ],
+    "reason_for_removal": "These configurations caused RPC endpoint lookup failures in local mode"
+  },
+  "kafka_investigation_result": {
+    "status": "VERIFIED_WORKING",
+    "advertised_listeners": "PLAINTEXT://localhost:9092,INTERNAL://kafka:29092",
+    "active_listener": "kafka:29092",
+    "connectivity": "Confirmed accessible from Spark container",
+    "topic": "rh-events",
+    "partitions": 3,
+    "data_verified": "331 existing events confirmed in topic"
+  },
+  "streaming_query_evidence": {
+    "query_id": "7c01802f-bef8-4578-b36f-ec03d4c15fea",
+    "query_name": "rh-bigdata-spark-streaming-query",
+    "checkpoint_format": "v2",
+    "batches_processed": [
+      {
+        "batch_id": 0,
+        "timestamp": "2026-12-18T22:48:27Z",
+        "events_processed": 331,
+        "inserted": 11,
+        "updated": 320,
+        "skipped": 0,
+        "note": "First batch after clearing corrupted checkpoint"
+      },
+      {
+        "batch_id": 1,
+        "timestamp": "2026-12-18T22:58:10Z",
+        "events_processed": 5,
+        "inserted": 5,
+        "updated": 0,
+        "skipped": 0,
+        "note": "Test events from initial verification"
+      },
+      {
+        "batch_id": 2,
+        "timestamp": "2026-12-18T23:04:38Z",
+        "events_processed": 5,
+        "inserted": 5,
+        "updated": 0,
+        "skipped": 0,
+        "note": "Test events after switching to local[1] mode"
+      }
+    ],
+    "total_events_processed": 341,
+    "processing_confirmed": true
+  },
+  "mongodb_verification": {
+    "database": "rh_events",
+    "collection": "processed_hr_events",
+    "total_documents": 351,
+    "last_processing_timestamp": "2026-12-18T23:04:33.889Z",
+    "idempotence": "Verified via unique index on event_id",
+    "data_integrity": "Confirmed - no duplicates"
+  },
+  "redis_verification": {
+    "kpi_keys_active": [
+      "rh:kpi:simulation:employee_created",
+      "rh:kpi:simulation:employee_updated",
+      "rh:kpi:simulation:events_processed",
+      "rh:kpi:realtime:employee_created",
+      "rh:kpi:realtime:employee_updated",
+      "rh:kpi:realtime:events_processed",
+      "rh:kpi:realtime:last_event_timestamp"
+    ],
+    "kpi_updates": "Confirmed functional"
+  },
+  "current_limitations": {
+    "rpc_errors": {
+      "description": "RPC endpoint errors occur after batch processing",
+      "impact": "Streaming may stall after processing batches",
+      "workaround": "Container restart reinitializes query and processes pending events",
+      "frequency": "Intermittent - observed after some batches but not all"
+    },
+    "kafka_consumer_group": {
+      "description": "No visible consumer group in Kafka admin tools",
+      "impact": "Cannot monitor lag via kafka-consumer-groups.sh",
+      "explanation": "Spark Structured Streaming manages consumer groups internally",
+      "workaround": "Use Spark StreamingQuery.status and MongoDB timestamps for monitoring"
+    }
+  },
+  "data_preservation": {
+    "kafka_data": "PRESERVED - all topics, partitions, and offsets intact",
+    "mongodb_data": "PRESERVED - 351 events retained",
+    "redis_data": "PRESERVED - all KPI keys intact",
+    "spark_checkpoints": "NEW checkpoint created (v2), old checkpoint backed up"
+  },
+  "recommendations": {
+    "immediate": [
+      "Monitor Spark container health and restart if RPC errors cause stall",
+      "Consider implementing container restart automation if stalls occur frequently"
+    ],
+    "long_term": [
+      "Upgrade to Spark 3.5.1+ or 3.6.x when available (may have RPC fixes)",
+      "Consider deploying standalone Spark cluster instead of local mode",
+      "Evaluate alternative streaming solutions (Flink, Kafka Streams) if RPC issues persist"
+    ],
+    "monitoring": [
+      "Track MongoDB processing_timestamp to detect stalls",
+      "Monitor Spark logs for RPC errors",
+      "Set up alerting if no new batches processed within expected interval"
+    ]
+  },
+  "conclusion": {
+    "streaming_functional": true,
+    "kafka_configuration_correct": true,
+    "data_processing_verified": true,
+    "production_readiness": "CONDITIONAL - requires monitoring and restart capability",
+    "primary_blocker": "Spark 3.5.0 RPC stability in local mode",
+    "workaround_viable": true
+  }
+}

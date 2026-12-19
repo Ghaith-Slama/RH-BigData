@@ -1,0 +1,44 @@
+{
+    "source": "CSV Import",
+    "source_file": "data-lake\\templates\\projects_template.csv",
+    "extracted_at": "2026-11-19T02:59:22.907135+00:00",
+    "is_template_data": true,
+    "projects": [
+        {
+            "project_id": 1,
+            "project_name": "Website Redesign",
+            "start_date": "2026-01-01",
+            "end_date": "2026-06-30",
+            "status": "in_progress",
+            "priority": "high",
+            "description": "Redesign company website with modern UI"
+        },
+        {
+            "project_id": 2,
+            "project_name": "Mobile App Development",
+            "start_date": "2026-02-15",
+            "end_date": "2026-12-31",
+            "status": "in_progress",
+            "priority": "high",
+            "description": "Develop iOS and Android mobile application"
+        },
+        {
+            "project_id": 3,
+            "project_name": "Database Migration",
+            "start_date": "2026-03-01",
+            "end_date": "2026-04-30",
+            "status": "completed",
+            "priority": "medium",
+            "description": "Migrate legacy database to PostgreSQL"
+        },
+        {
+            "project_id": 4,
+            "project_name": "HR System Integration",
+            "start_date": "2026-04-01",
+            "end_date": "2026-08-31",
+            "status": "in_progress",
+            "priority": "medium",
+            "description": "Integrate HR modules with ERP system"
+        }
+    ]
+}

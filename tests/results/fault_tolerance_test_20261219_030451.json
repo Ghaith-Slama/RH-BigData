@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-19T03:02:34.457532",
+  "tests": {
+    "spark_restart": {
+      "test_id": "spark_restart_1797649364",
+      "event_count": 15,
+      "before_restart": {
+        "expected_count": 15,
+        "found_count": 0,
+        "missing_count": 15,
+        "duplicate_count": 0,
+        "wait_time_sec": 30.15
+      },
+      "spark_restart_time": "2026-12-19T03:03:34.811305",
+      "after_restart": {
+        "expected_count": 15,
+        "found_count": 0,
+        "missing_count": 15,
+        "duplicate_count": 0,
+        "wait_time_sec": 30.68
+      },
+      "status": "SUCCESS"
+    },
+    "mongodb_unavailability": {
+      "status": "SKIPPED",
+      "reason": "Destructive test disabled by default (use --enable-mongodb-test to activate)"
+    }
+  },
+  "configuration": {
+    "skip_mongodb_test": true,
+    "enable_spark_restart_test": true
+  }
+}

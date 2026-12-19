@@ -1,0 +1,82 @@
+# RH-BigData: Spark Structured Streaming Service (Linux Container)
+# Genuine Apache Spark Structured Streaming for Kafka → MongoDB + Redis
+
+services:
+  spark-streaming:
+    image: apache/spark:3.5.0-scala2.12-java11-python3-ubuntu
+    container_name: rh-bigdata-spark-streaming
+    hostname: spark-streaming
+    user: root
+    environment:
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:29092
+      - KAFKA_TOPIC_RH_EVENTS=rh-events
+      - MONGO_HOST=mongodb
+      - MONGO_PORT=27017
+      - MONGO_ROOT_USER=admin
+      - MONGO_ROOT_PASSWORD=mongodb_rh_2026
+      - MONGO_DATABASE=rh_events
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=redis_rh_2026
+      - REDIS_DB=0
+      
+      # Python path
+      - PYTHONPATH=/app
+      - SPARK_NO_DAEMONIZE=true
+      
+    
+    volumes:
+      # Mount application code (read-only)
+      - ./spark/streaming:/app/spark/streaming:ro
+      - ./streaming:/app/streaming:ro
+      - ./automation:/app/automation:ro
+      - ./ingestion:/app/ingestion:ro
+      - ./.env:/app/.env:ro
+      
+      # Persistent checkpoint directory (read-write)
+      - spark-checkpoints:/app/streaming/checkpoints
+    
+    working_dir: /app
+    
+    # Keep container running and execute streaming script
+    command:
+      - /bin/bash
+      - -c
+      - |
+        echo '========================================'
+        echo 'RH-BigData Spark Structured Streaming'
+        echo '========================================'
+        echo ''
+        echo 'Spark Version:'
+        /opt/spark/bin/spark-submit --version 2>&1 | grep version | head -1
+        echo ''
+        echo 'Installing Python dependencies...'
+        pip install --quiet python-dotenv pymongo redis kafka-python pandas
+        echo 'Starting Spark Structured Streaming...'
+        /opt/spark/bin/spark-submit \
+          --master 'local[*]' \
+          --conf spark.driver.host=spark-streaming \
+          --conf spark.driver.bindAddress=0.0.0.0 \
+          --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.0 \
+          --conf spark.sql.streaming.checkpointLocation=/app/streaming/checkpoints/spark_streaming \
+          --conf spark.driver.memory=2g \
+          --conf spark.executor.memory=2g \
+          --conf spark.sql.adaptive.enabled=true \
+          --conf spark.sql.shuffle.partitions=10 \
+          --conf spark.jars.repositories=https://repo1.maven.org/maven2/ \
+          /app/spark/streaming/spark_streaming_consumer_docker.py
+    
+    networks:
+      - streaming-network
+    
+    restart: unless-stopped
+
+networks:
+  streaming-network:
+    external: true
+    name: rh-streaming-network
+
+volumes:
+  spark-checkpoints:
+    driver: local
+    name: rh-spark-checkpoints

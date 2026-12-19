@@ -1,0 +1,2396 @@
+{
+    "source": "Odoo HR Skills",
+    "database": "neondb",
+    "extracted_at": "2026-12-14T15:43:51.904986+00:00",
+    "skill_types": [
+        {
+            "id": 1,
+            "name": "Languages"
+        },
+        {
+            "id": 2,
+            "name": "Programming Languages"
+        },
+        {
+            "id": 3,
+            "name": "IT"
+        },
+        {
+            "id": 4,
+            "name": "Marketing"
+        },
+        {
+            "id": 5,
+            "name": "Soft Skills"
+        }
+    ],
+    "skills": [
+        {
+            "id": 1,
+            "name": "French",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 2,
+            "name": "Spanish",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 3,
+            "name": "English",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 4,
+            "name": "German",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 5,
+            "name": "Filipino",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 6,
+            "name": "Arabic",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 7,
+            "name": "Bengali",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 8,
+            "name": "Mandarin Chinese",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 9,
+            "name": "Wu Chinese",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 10,
+            "name": "Hindi",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 11,
+            "name": "Russian",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 12,
+            "name": "Portuguese",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 13,
+            "name": "Indonesian",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 14,
+            "name": "Urdu",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 15,
+            "name": "Japanese",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 16,
+            "name": "Punjabi",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 17,
+            "name": "Javanese",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 18,
+            "name": "Telugu",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 19,
+            "name": "Turkish",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 20,
+            "name": "Korean",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 21,
+            "name": "Marathi",
+            "skill_type_id": [
+                1,
+                "Languages"
+            ]
+        },
+        {
+            "id": 22,
+            "name": "Javascript",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 23,
+            "name": "Python",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 24,
+            "name": "C/C++",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 25,
+            "name": "Android",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 26,
+            "name": "Hadoop",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 27,
+            "name": "Spark",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 28,
+            "name": "React",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 29,
+            "name": "Django",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 30,
+            "name": "RDMS",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 31,
+            "name": "NoSQL",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 32,
+            "name": "Go",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 33,
+            "name": "Java",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 34,
+            "name": "Kotlin",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 35,
+            "name": "PHP",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 36,
+            "name": "C#",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 37,
+            "name": "Swift",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 38,
+            "name": "R",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 39,
+            "name": "Ruby",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 40,
+            "name": "Matlab",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 41,
+            "name": "TypeScript",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 42,
+            "name": "Scala",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 43,
+            "name": "HTML",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 44,
+            "name": "CSS",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 45,
+            "name": "Rust",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 46,
+            "name": "Perl",
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ]
+        },
+        {
+            "id": 47,
+            "name": "Communication",
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ]
+        },
+        {
+            "id": 48,
+            "name": "Analytics",
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ]
+        },
+        {
+            "id": 49,
+            "name": "Digital advertising",
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ]
+        },
+        {
+            "id": 50,
+            "name": "Public Speaking",
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ]
+        },
+        {
+            "id": 51,
+            "name": "CMS",
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ]
+        },
+        {
+            "id": 52,
+            "name": "Email Marketing",
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ]
+        },
+        {
+            "id": 53,
+            "name": "Communication",
+            "skill_type_id": [
+                5,
+                "Soft Skills"
+            ]
+        },
+        {
+            "id": 54,
+            "name": "Teamwork",
+            "skill_type_id": [
+                5,
+                "Soft Skills"
+            ]
+        },
+        {
+            "id": 55,
+            "name": "Problem-Solving",
+            "skill_type_id": [
+                5,
+                "Soft Skills"
+            ]
+        },
+        {
+            "id": 56,
+            "name": "Time Management",
+            "skill_type_id": [
+                5,
+                "Soft Skills"
+            ]
+        },
+        {
+            "id": 57,
+            "name": "Critical Thinking",
+            "skill_type_id": [
+                5,
+                "Soft Skills"
+            ]
+        },
+        {
+            "id": 58,
+            "name": "Decision-Making",
+            "skill_type_id": [
+                5,
+                "Soft Skills"
+            ]
+        },
+        {
+            "id": 59,
+            "name": "Organizational",
+            "skill_type_id": [
+                5,
+                "Soft Skills"
+            ]
+        },
+        {
+            "id": 60,
+            "name": "Stress management",
+            "skill_type_id": [
+                5,
+                "Soft Skills"
+            ]
+        },
+        {
+            "id": 61,
+            "name": "Adaptability",
+            "skill_type_id": [
+                5,
+                "Soft Skills"
+            ]
+        },
+        {
+            "id": 62,
+            "name": "Conflict Management",
+            "skill_type_id": [
+                5,
+                "Soft Skills"
+            ]
+        },
+        {
+            "id": 63,
+            "name": "Leadership",
+            "skill_type_id": [
+                5,
+                "Soft Skills"
+            ]
+        },
+        {
+            "id": 64,
+            "name": "Creativity",
+            "skill_type_id": [
+                5,
+                "Soft Skills"
+            ]
+        },
+        {
+            "id": 65,
+            "name": "Resourcefulness",
+            "skill_type_id": [
+                5,
+                "Soft Skills"
+            ]
+        },
+        {
+            "id": 66,
+            "name": "Persuasion",
+            "skill_type_id": [
+                5,
+                "Soft Skills"
+            ]
+        },
+        {
+            "id": 67,
+            "name": "Openness to criticism",
+            "skill_type_id": [
+                5,
+                "Soft Skills"
+            ]
+        },
+        {
+            "id": 68,
+            "name": "Web Development",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        },
+        {
+            "id": 69,
+            "name": "Database Management",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        },
+        {
+            "id": 70,
+            "name": "Cloud computing",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        },
+        {
+            "id": 71,
+            "name": "Network administration",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        },
+        {
+            "id": 72,
+            "name": "Cybersecurity",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        },
+        {
+            "id": 73,
+            "name": "DevOps",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        },
+        {
+            "id": 74,
+            "name": "Machine Learning (AI)",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        },
+        {
+            "id": 75,
+            "name": "Data analysis/visualization",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        },
+        {
+            "id": 76,
+            "name": "Agile and Scrum methodologies",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        },
+        {
+            "id": 77,
+            "name": "Mobile app development",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        },
+        {
+            "id": 78,
+            "name": "Project Management",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        },
+        {
+            "id": 79,
+            "name": "System Administration (Linux, Windows)",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        },
+        {
+            "id": 80,
+            "name": "Virtualization and Containerization",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        },
+        {
+            "id": 81,
+            "name": "IT support",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        },
+        {
+            "id": 82,
+            "name": "IT infrastructure and architecture",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        },
+        {
+            "id": 83,
+            "name": "IT service management (ITSM)",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        },
+        {
+            "id": 84,
+            "name": "Big data technologies (Hadoop,Spark)",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        },
+        {
+            "id": 85,
+            "name": "IoT and embedded systems",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        },
+        {
+            "id": 86,
+            "name": "IT governance and compliance (GDPR,HIPAA,...)",
+            "skill_type_id": [
+                3,
+                "IT"
+            ]
+        }
+    ],
+    "employee_skills": [
+        {
+            "id": 82,
+            "employee_id": [
+                6,
+                "Abigail Peterson"
+            ],
+            "skill_id": [
+                2,
+                "Spanish"
+            ],
+            "skill_type_id": [
+                1,
+                "Languages"
+            ],
+            "skill_level_id": [
+                5,
+                "C1"
+            ]
+        },
+        {
+            "id": 83,
+            "employee_id": [
+                6,
+                "Abigail Peterson"
+            ],
+            "skill_id": [
+                51,
+                "CMS"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                15,
+                "L4"
+            ]
+        },
+        {
+            "id": 85,
+            "employee_id": [
+                6,
+                "Abigail Peterson"
+            ],
+            "skill_id": [
+                47,
+                "Communication"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                15,
+                "L4"
+            ]
+        },
+        {
+            "id": 86,
+            "employee_id": [
+                6,
+                "Abigail Peterson"
+            ],
+            "skill_id": [
+                49,
+                "Digital advertising"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                14,
+                "L3"
+            ]
+        },
+        {
+            "id": 84,
+            "employee_id": [
+                6,
+                "Abigail Peterson"
+            ],
+            "skill_id": [
+                50,
+                "Public Speaking"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                14,
+                "L3"
+            ]
+        },
+        {
+            "id": 87,
+            "employee_id": [
+                6,
+                "Abigail Peterson"
+            ],
+            "skill_id": [
+                30,
+                "RDMS"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                11,
+                "Expert"
+            ]
+        },
+        {
+            "id": 14,
+            "employee_id": [
+                14,
+                "Anita Oliver"
+            ],
+            "skill_id": [
+                51,
+                "CMS"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                12,
+                "L1"
+            ]
+        },
+        {
+            "id": 15,
+            "employee_id": [
+                14,
+                "Anita Oliver"
+            ],
+            "skill_id": [
+                47,
+                "Communication"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                12,
+                "L1"
+            ]
+        },
+        {
+            "id": 12,
+            "employee_id": [
+                14,
+                "Anita Oliver"
+            ],
+            "skill_id": [
+                52,
+                "Email Marketing"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                13,
+                "L2"
+            ]
+        },
+        {
+            "id": 13,
+            "employee_id": [
+                14,
+                "Anita Oliver"
+            ],
+            "skill_id": [
+                50,
+                "Public Speaking"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                14,
+                "L3"
+            ]
+        },
+        {
+            "id": 16,
+            "employee_id": [
+                14,
+                "Anita Oliver"
+            ],
+            "skill_id": [
+                22,
+                "Javascript"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                8,
+                "Elementary"
+            ]
+        },
+        {
+            "id": 37,
+            "employee_id": [
+                7,
+                "Audrey Peterson"
+            ],
+            "skill_id": [
+                51,
+                "CMS"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                12,
+                "L1"
+            ]
+        },
+        {
+            "id": 36,
+            "employee_id": [
+                7,
+                "Audrey Peterson"
+            ],
+            "skill_id": [
+                29,
+                "Django"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                11,
+                "Expert"
+            ]
+        },
+        {
+            "id": 73,
+            "employee_id": [
+                20,
+                "Beth Evans"
+            ],
+            "skill_id": [
+                7,
+                "Bengali"
+            ],
+            "skill_type_id": [
+                1,
+                "Languages"
+            ],
+            "skill_level_id": [
+                1,
+                "A1"
+            ]
+        },
+        {
+            "id": 71,
+            "employee_id": [
+                20,
+                "Beth Evans"
+            ],
+            "skill_id": [
+                5,
+                "Filipino"
+            ],
+            "skill_type_id": [
+                1,
+                "Languages"
+            ],
+            "skill_level_id": [
+                5,
+                "C1"
+            ]
+        },
+        {
+            "id": 72,
+            "employee_id": [
+                20,
+                "Beth Evans"
+            ],
+            "skill_id": [
+                4,
+                "German"
+            ],
+            "skill_type_id": [
+                1,
+                "Languages"
+            ],
+            "skill_level_id": [
+                5,
+                "C1"
+            ]
+        },
+        {
+            "id": 70,
+            "employee_id": [
+                20,
+                "Beth Evans"
+            ],
+            "skill_id": [
+                51,
+                "CMS"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                12,
+                "L1"
+            ]
+        },
+        {
+            "id": 69,
+            "employee_id": [
+                20,
+                "Beth Evans"
+            ],
+            "skill_id": [
+                50,
+                "Public Speaking"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                12,
+                "L1"
+            ]
+        },
+        {
+            "id": 74,
+            "employee_id": [
+                20,
+                "Beth Evans"
+            ],
+            "skill_id": [
+                29,
+                "Django"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                8,
+                "Elementary"
+            ]
+        },
+        {
+            "id": 75,
+            "employee_id": [
+                20,
+                "Beth Evans"
+            ],
+            "skill_id": [
+                28,
+                "React"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                7,
+                "Beginner"
+            ]
+        },
+        {
+            "id": 80,
+            "employee_id": [
+                8,
+                "Eli Lambert"
+            ],
+            "skill_id": [
+                3,
+                "English"
+            ],
+            "skill_type_id": [
+                1,
+                "Languages"
+            ],
+            "skill_level_id": [
+                6,
+                "C2"
+            ]
+        },
+        {
+            "id": 81,
+            "employee_id": [
+                8,
+                "Eli Lambert"
+            ],
+            "skill_id": [
+                1,
+                "French"
+            ],
+            "skill_type_id": [
+                1,
+                "Languages"
+            ],
+            "skill_level_id": [
+                1,
+                "A1"
+            ]
+        },
+        {
+            "id": 78,
+            "employee_id": [
+                12,
+                "Ernest Reed"
+            ],
+            "skill_id": [
+                48,
+                "Analytics"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                12,
+                "L1"
+            ]
+        },
+        {
+            "id": 79,
+            "employee_id": [
+                12,
+                "Ernest Reed"
+            ],
+            "skill_id": [
+                47,
+                "Communication"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                12,
+                "L1"
+            ]
+        },
+        {
+            "id": 76,
+            "employee_id": [
+                12,
+                "Ernest Reed"
+            ],
+            "skill_id": [
+                49,
+                "Digital advertising"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                14,
+                "L3"
+            ]
+        },
+        {
+            "id": 77,
+            "employee_id": [
+                12,
+                "Ernest Reed"
+            ],
+            "skill_id": [
+                50,
+                "Public Speaking"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                13,
+                "L2"
+            ]
+        },
+        {
+            "id": 26,
+            "employee_id": [
+                17,
+                "Jennie Fletcher"
+            ],
+            "skill_id": [
+                6,
+                "Arabic"
+            ],
+            "skill_type_id": [
+                1,
+                "Languages"
+            ],
+            "skill_level_id": [
+                5,
+                "C1"
+            ]
+        },
+        {
+            "id": 24,
+            "employee_id": [
+                17,
+                "Jennie Fletcher"
+            ],
+            "skill_id": [
+                49,
+                "Digital advertising"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                14,
+                "L3"
+            ]
+        },
+        {
+            "id": 25,
+            "employee_id": [
+                17,
+                "Jennie Fletcher"
+            ],
+            "skill_id": [
+                52,
+                "Email Marketing"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                14,
+                "L3"
+            ]
+        },
+        {
+            "id": 35,
+            "employee_id": [
+                10,
+                "Keith Byrd"
+            ],
+            "skill_id": [
+                47,
+                "Communication"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                13,
+                "L2"
+            ]
+        },
+        {
+            "id": 34,
+            "employee_id": [
+                10,
+                "Keith Byrd"
+            ],
+            "skill_id": [
+                27,
+                "Spark"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                7,
+                "Beginner"
+            ]
+        },
+        {
+            "id": 32,
+            "employee_id": [
+                3,
+                "Marc Demo"
+            ],
+            "skill_id": [
+                7,
+                "Bengali"
+            ],
+            "skill_type_id": [
+                1,
+                "Languages"
+            ],
+            "skill_level_id": [
+                4,
+                "B2"
+            ]
+        },
+        {
+            "id": 33,
+            "employee_id": [
+                3,
+                "Marc Demo"
+            ],
+            "skill_id": [
+                3,
+                "English"
+            ],
+            "skill_type_id": [
+                1,
+                "Languages"
+            ],
+            "skill_level_id": [
+                3,
+                "B1"
+            ]
+        },
+        {
+            "id": 29,
+            "employee_id": [
+                3,
+                "Marc Demo"
+            ],
+            "skill_id": [
+                48,
+                "Analytics"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                13,
+                "L2"
+            ]
+        },
+        {
+            "id": 27,
+            "employee_id": [
+                3,
+                "Marc Demo"
+            ],
+            "skill_id": [
+                47,
+                "Communication"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                15,
+                "L4"
+            ]
+        },
+        {
+            "id": 28,
+            "employee_id": [
+                3,
+                "Marc Demo"
+            ],
+            "skill_id": [
+                52,
+                "Email Marketing"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                15,
+                "L4"
+            ]
+        },
+        {
+            "id": 31,
+            "employee_id": [
+                3,
+                "Marc Demo"
+            ],
+            "skill_id": [
+                22,
+                "Javascript"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                11,
+                "Expert"
+            ]
+        },
+        {
+            "id": 30,
+            "employee_id": [
+                3,
+                "Marc Demo"
+            ],
+            "skill_id": [
+                31,
+                "NoSQL"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                10,
+                "Advanced"
+            ]
+        },
+        {
+            "id": 3,
+            "employee_id": [
+                1,
+                "Mitchell Admin"
+            ],
+            "skill_id": [
+                3,
+                "English"
+            ],
+            "skill_type_id": [
+                1,
+                "Languages"
+            ],
+            "skill_level_id": [
+                2,
+                "A2"
+            ]
+        },
+        {
+            "id": 2,
+            "employee_id": [
+                1,
+                "Mitchell Admin"
+            ],
+            "skill_id": [
+                1,
+                "French"
+            ],
+            "skill_type_id": [
+                1,
+                "Languages"
+            ],
+            "skill_level_id": [
+                1,
+                "A1"
+            ]
+        },
+        {
+            "id": 1,
+            "employee_id": [
+                1,
+                "Mitchell Admin"
+            ],
+            "skill_id": [
+                27,
+                "Spark"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                9,
+                "Intermediate"
+            ]
+        },
+        {
+            "id": 59,
+            "employee_id": [
+                18,
+                "Paul Williams"
+            ],
+            "skill_id": [
+                1,
+                "French"
+            ],
+            "skill_type_id": [
+                1,
+                "Languages"
+            ],
+            "skill_level_id": [
+                3,
+                "B1"
+            ]
+        },
+        {
+            "id": 55,
+            "employee_id": [
+                18,
+                "Paul Williams"
+            ],
+            "skill_id": [
+                51,
+                "CMS"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                12,
+                "L1"
+            ]
+        },
+        {
+            "id": 58,
+            "employee_id": [
+                18,
+                "Paul Williams"
+            ],
+            "skill_id": [
+                47,
+                "Communication"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                15,
+                "L4"
+            ]
+        },
+        {
+            "id": 57,
+            "employee_id": [
+                18,
+                "Paul Williams"
+            ],
+            "skill_id": [
+                49,
+                "Digital advertising"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                12,
+                "L1"
+            ]
+        },
+        {
+            "id": 56,
+            "employee_id": [
+                18,
+                "Paul Williams"
+            ],
+            "skill_id": [
+                52,
+                "Email Marketing"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                12,
+                "L1"
+            ]
+        },
+        {
+            "id": 61,
+            "employee_id": [
+                18,
+                "Paul Williams"
+            ],
+            "skill_id": [
+                24,
+                "C/C++"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                8,
+                "Elementary"
+            ]
+        },
+        {
+            "id": 63,
+            "employee_id": [
+                18,
+                "Paul Williams"
+            ],
+            "skill_id": [
+                26,
+                "Hadoop"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                10,
+                "Advanced"
+            ]
+        },
+        {
+            "id": 62,
+            "employee_id": [
+                18,
+                "Paul Williams"
+            ],
+            "skill_id": [
+                22,
+                "Javascript"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                11,
+                "Expert"
+            ]
+        },
+        {
+            "id": 60,
+            "employee_id": [
+                18,
+                "Paul Williams"
+            ],
+            "skill_id": [
+                27,
+                "Spark"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                11,
+                "Expert"
+            ]
+        },
+        {
+            "id": 64,
+            "employee_id": [
+                9,
+                "Rachel Perry"
+            ],
+            "skill_id": [
+                5,
+                "Filipino"
+            ],
+            "skill_type_id": [
+                1,
+                "Languages"
+            ],
+            "skill_level_id": [
+                5,
+                "C1"
+            ]
+        },
+        {
+            "id": 67,
+            "employee_id": [
+                9,
+                "Rachel Perry"
+            ],
+            "skill_id": [
+                48,
+                "Analytics"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                12,
+                "L1"
+            ]
+        },
+        {
+            "id": 68,
+            "employee_id": [
+                9,
+                "Rachel Perry"
+            ],
+            "skill_id": [
+                50,
+                "Public Speaking"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                13,
+                "L2"
+            ]
+        },
+        {
+            "id": 66,
+            "employee_id": [
+                9,
+                "Rachel Perry"
+            ],
+            "skill_id": [
+                30,
+                "RDMS"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                11,
+                "Expert"
+            ]
+        },
+        {
+            "id": 65,
+            "employee_id": [
+                9,
+                "Rachel Perry"
+            ],
+            "skill_id": [
+                27,
+                "Spark"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                10,
+                "Advanced"
+            ]
+        },
+        {
+            "id": 22,
+            "employee_id": [
+                16,
+                "Randall Lewis"
+            ],
+            "skill_id": [
+                47,
+                "Communication"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                15,
+                "L4"
+            ]
+        },
+        {
+            "id": 23,
+            "employee_id": [
+                16,
+                "Randall Lewis"
+            ],
+            "skill_id": [
+                49,
+                "Digital advertising"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                13,
+                "L2"
+            ]
+        },
+        {
+            "id": 8,
+            "employee_id": [
+                4,
+                "Ronnie Hart"
+            ],
+            "skill_id": [
+                1,
+                "French"
+            ],
+            "skill_type_id": [
+                1,
+                "Languages"
+            ],
+            "skill_level_id": [
+                5,
+                "C1"
+            ]
+        },
+        {
+            "id": 4,
+            "employee_id": [
+                4,
+                "Ronnie Hart"
+            ],
+            "skill_id": [
+                48,
+                "Analytics"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                14,
+                "L3"
+            ]
+        },
+        {
+            "id": 7,
+            "employee_id": [
+                4,
+                "Ronnie Hart"
+            ],
+            "skill_id": [
+                47,
+                "Communication"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                12,
+                "L1"
+            ]
+        },
+        {
+            "id": 5,
+            "employee_id": [
+                4,
+                "Ronnie Hart"
+            ],
+            "skill_id": [
+                49,
+                "Digital advertising"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                12,
+                "L1"
+            ]
+        },
+        {
+            "id": 6,
+            "employee_id": [
+                4,
+                "Ronnie Hart"
+            ],
+            "skill_id": [
+                50,
+                "Public Speaking"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                12,
+                "L1"
+            ]
+        },
+        {
+            "id": 10,
+            "employee_id": [
+                4,
+                "Ronnie Hart"
+            ],
+            "skill_id": [
+                29,
+                "Django"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                10,
+                "Advanced"
+            ]
+        },
+        {
+            "id": 9,
+            "employee_id": [
+                4,
+                "Ronnie Hart"
+            ],
+            "skill_id": [
+                31,
+                "NoSQL"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                7,
+                "Beginner"
+            ]
+        },
+        {
+            "id": 11,
+            "employee_id": [
+                4,
+                "Ronnie Hart"
+            ],
+            "skill_id": [
+                23,
+                "Python"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                10,
+                "Advanced"
+            ]
+        },
+        {
+            "id": 17,
+            "employee_id": [
+                15,
+                "Sharlene Rhodes"
+            ],
+            "skill_id": [
+                52,
+                "Email Marketing"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                12,
+                "L1"
+            ]
+        },
+        {
+            "id": 18,
+            "employee_id": [
+                15,
+                "Sharlene Rhodes"
+            ],
+            "skill_id": [
+                50,
+                "Public Speaking"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                15,
+                "L4"
+            ]
+        },
+        {
+            "id": 20,
+            "employee_id": [
+                15,
+                "Sharlene Rhodes"
+            ],
+            "skill_id": [
+                25,
+                "Android"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                9,
+                "Intermediate"
+            ]
+        },
+        {
+            "id": 19,
+            "employee_id": [
+                15,
+                "Sharlene Rhodes"
+            ],
+            "skill_id": [
+                24,
+                "C/C++"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                11,
+                "Expert"
+            ]
+        },
+        {
+            "id": 21,
+            "employee_id": [
+                15,
+                "Sharlene Rhodes"
+            ],
+            "skill_id": [
+                31,
+                "NoSQL"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                7,
+                "Beginner"
+            ]
+        },
+        {
+            "id": 45,
+            "employee_id": [
+                5,
+                "Tina Williamson"
+            ],
+            "skill_id": [
+                1,
+                "French"
+            ],
+            "skill_type_id": [
+                1,
+                "Languages"
+            ],
+            "skill_level_id": [
+                2,
+                "A2"
+            ]
+        },
+        {
+            "id": 48,
+            "employee_id": [
+                5,
+                "Tina Williamson"
+            ],
+            "skill_id": [
+                48,
+                "Analytics"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                12,
+                "L1"
+            ]
+        },
+        {
+            "id": 47,
+            "employee_id": [
+                5,
+                "Tina Williamson"
+            ],
+            "skill_id": [
+                51,
+                "CMS"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                14,
+                "L3"
+            ]
+        },
+        {
+            "id": 49,
+            "employee_id": [
+                5,
+                "Tina Williamson"
+            ],
+            "skill_id": [
+                49,
+                "Digital advertising"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                14,
+                "L3"
+            ]
+        },
+        {
+            "id": 46,
+            "employee_id": [
+                5,
+                "Tina Williamson"
+            ],
+            "skill_id": [
+                50,
+                "Public Speaking"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                12,
+                "L1"
+            ]
+        },
+        {
+            "id": 42,
+            "employee_id": [
+                5,
+                "Tina Williamson"
+            ],
+            "skill_id": [
+                22,
+                "Javascript"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                8,
+                "Elementary"
+            ]
+        },
+        {
+            "id": 44,
+            "employee_id": [
+                5,
+                "Tina Williamson"
+            ],
+            "skill_id": [
+                23,
+                "Python"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                11,
+                "Expert"
+            ]
+        },
+        {
+            "id": 41,
+            "employee_id": [
+                5,
+                "Tina Williamson"
+            ],
+            "skill_id": [
+                30,
+                "RDMS"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                9,
+                "Intermediate"
+            ]
+        },
+        {
+            "id": 43,
+            "employee_id": [
+                5,
+                "Tina Williamson"
+            ],
+            "skill_id": [
+                27,
+                "Spark"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                11,
+                "Expert"
+            ]
+        },
+        {
+            "id": 40,
+            "employee_id": [
+                13,
+                "Toni Jimenez"
+            ],
+            "skill_id": [
+                24,
+                "C/C++"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                9,
+                "Intermediate"
+            ]
+        },
+        {
+            "id": 38,
+            "employee_id": [
+                13,
+                "Toni Jimenez"
+            ],
+            "skill_id": [
+                26,
+                "Hadoop"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                11,
+                "Expert"
+            ]
+        },
+        {
+            "id": 39,
+            "employee_id": [
+                13,
+                "Toni Jimenez"
+            ],
+            "skill_id": [
+                31,
+                "NoSQL"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                8,
+                "Elementary"
+            ]
+        },
+        {
+            "id": 50,
+            "employee_id": [
+                19,
+                "Walter Horton"
+            ],
+            "skill_id": [
+                7,
+                "Bengali"
+            ],
+            "skill_type_id": [
+                1,
+                "Languages"
+            ],
+            "skill_level_id": [
+                4,
+                "B2"
+            ]
+        },
+        {
+            "id": 53,
+            "employee_id": [
+                19,
+                "Walter Horton"
+            ],
+            "skill_id": [
+                48,
+                "Analytics"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                12,
+                "L1"
+            ]
+        },
+        {
+            "id": 54,
+            "employee_id": [
+                19,
+                "Walter Horton"
+            ],
+            "skill_id": [
+                49,
+                "Digital advertising"
+            ],
+            "skill_type_id": [
+                4,
+                "Marketing"
+            ],
+            "skill_level_id": [
+                15,
+                "L4"
+            ]
+        },
+        {
+            "id": 51,
+            "employee_id": [
+                19,
+                "Walter Horton"
+            ],
+            "skill_id": [
+                23,
+                "Python"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                10,
+                "Advanced"
+            ]
+        },
+        {
+            "id": 52,
+            "employee_id": [
+                19,
+                "Walter Horton"
+            ],
+            "skill_id": [
+                28,
+                "React"
+            ],
+            "skill_type_id": [
+                2,
+                "Programming Languages"
+            ],
+            "skill_level_id": [
+                10,
+                "Advanced"
+            ]
+        },
+        {
+            "id": 88,
+            "employee_id": [
+                25,
+                "touzgar"
+            ],
+            "skill_id": [
+                76,
+                "Agile and Scrum methodologies"
+            ],
+            "skill_type_id": [
+                3,
+                "IT"
+            ],
+            "skill_level_id": [
+                21,
+                "Beginner"
+            ]
+        }
+    ],
+    "summary": {
+        "total_skill_types": 5,
+        "total_skills": 86,
+        "total_employee_skills": 88
+    }
+}

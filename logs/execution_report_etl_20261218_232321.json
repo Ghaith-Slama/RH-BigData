@@ -1,0 +1,25 @@
+{
+    "execution_id": "etl_20261218_232321",
+    "start_time": "2026-12-18T23:23:21.939247+00:00",
+    "end_time": "2026-12-18T23:23:52.461202+00:00",
+    "duration_seconds": 30.52,
+    "total_stages": 2,
+    "completed_stages": 1,
+    "failed_stages": 1,
+    "skipped_stages": 0,
+    "stages": [
+        {
+            "stage": "extract_employees",
+            "status": "success",
+            "duration_seconds": 19.65,
+            "timestamp": "2026-12-18T23:23:41.590755+00:00"
+        },
+        {
+            "stage": "extract_skills",
+            "status": "failed",
+            "duration_seconds": 10.85,
+            "timestamp": "2026-12-18T23:23:52.445420+00:00"
+        }
+    ],
+    "overall_status": "FAILED"
+}

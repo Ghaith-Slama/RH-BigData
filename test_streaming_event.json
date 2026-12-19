@@ -1,0 +1,19 @@
+﻿{
+    "event_data":  {
+                       "odoo_create_date":  "2026-12-18 14:00:00",
+                       "work_phone":  "00000000",
+                       "job_title":  "Data Engineer",
+                       "work_email":  "test.streaming@example.com",
+                       "_is_simulation":  true,
+                       "name":  "Test Streaming Employee",
+                       "odoo_write_date":  "2026-12-18 14:00:00",
+                       "department_id":  1,
+                       "department_name":  "IT"
+                   },
+    "event_type":  "EMPLOYEE_CREATED",
+    "event_timestamp":  "2026-12-18T14:44:59Z",
+    "event_source":  "RH-BigData-Test",
+    "event_id":  "test-rh-streaming-001",
+    "employee_id":  99999,
+    "schema_version":  "1.0"
+}

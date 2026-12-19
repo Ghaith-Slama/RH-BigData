@@ -1,0 +1,293 @@
+﻿========================================
+RAPPORT D'ANALYSE DE SÉCURITÉ
+RH-BigData ETL Pipeline
+========================================
+
+Date: 14/12/2026 12:41
+Analyste: Système automatisé
+Statut: ANALYSE COMPLÈTE - AUCUNE EXÉCUTION
+
+========================================
+1. ORCHESTRATEUR (run_full_etl.py)
+========================================
+
+COMPORTEMENT:
+✓ Exécute les scripts via subprocess (isolation)
+✓ Timeout: 10 minutes par script (sécurité)
+✓ Gestion des erreurs: arrêt sur échec critique
+✓ Génère rapport JSON: logs/execution_report_*.json
+✓ Logs structurés: logs/etl_*.log et logs/etl_*.json
+
+RISQUES IDENTIFIÉS:
+❌ AUCUN - L'orchestrateur n'effectue AUCUNE opération directe sur les données
+   Il délègue tout aux scripts enfants
+
+INDÉPENDANCE ELK:
+✓ CONFIRMÉ - Le pipeline fonctionne sans ELK
+   Les logs JSON sont générés mais pas obligatoires pour l'exécution
+
+========================================
+2. EXTRACTION ODOO (export_*.py)
+========================================
+
+COMPORTEMENT:
+✓ Lecture seule depuis Odoo (search_read)
+✓ Création de NOUVEAUX fichiers: data-lake/raw/<entity>_<timestamp>.json
+✓ Utilise .env pour credentials (via odoo_connection.py)
+✓ Ne modifie JAMAIS les fichiers existants
+
+EXEMPLE: export_employees.py
+  - Crée: employees_20261214_120000.json
+  - N'écrase PAS: employees_20261121_005242.json (PRÉSERVÉ)
+
+RISQUES IDENTIFIÉS:
+❌ AUCUN sur données existantes
+⚠️  MINEUR: Si Odoo indisponible, extraction échoue (attendu)
+
+VÉRIFICATIONS:
+✓ Aucune opération: unlink(), remove(), rmtree()
+✓ Aucune opération: DROP, DELETE, TRUNCATE
+✓ Pattern de fichier: timestamp unique à chaque exécution
+
+========================================
+3. NETTOYAGE (clean_*.py)
+========================================
+
+COMPORTEMENT:
+✓ Lit le DERNIER fichier raw (sorted().last)
+✓ ÉCRASE le fichier processed: data-lake/processed/<entity>_processed.json
+✓ Mode 'w': Remplace le contenu du fichier processed
+
+EXEMPLE: clean_employees.py
+  - Lit: data-lake/raw/employees_*.json (le plus récent)
+  - Écrit: data-lake/processed/employees_processed.json (ÉCRASE)
+
+RISQUES IDENTIFIÉS:
+⚠️  MOYEN: Fichiers processed ÉCRASÉS à chaque exécution
+   
+   Impact:
+   - Les fichiers processed sont REconstitués depuis raw
+   - Les fichiers raw NE SONT PAS modifiés (PRÉSERVÉS)
+   - Si extraction réussit, cleaning reconstruit processed identique
+
+   Mitigation:
+   - Fichiers raw intacts (source de vérité)
+   - Processed peut être régénéré à tout moment depuis raw
+
+VÉRIFICATIONS:
+✓ Les fichiers raw NE SONT JAMAIS modifiés
+✓ Un échec de cleaning ne supprime pas processed existant
+✓ Pattern: open(..., 'w') pour processed uniquement
+
+========================================
+4. ANALYTICS PYSPARK (advanced_hr_analytics.py)
+========================================
+
+COMPORTEMENT:
+✓ Lit les fichiers processed (lecture seule)
+✓ ÉCRASE les fichiers analytics: data-lake/analytics/advanced/*.csv
+✓ Génère 13 KPIs à chaque exécution
+
+RISQUES IDENTIFIÉS:
+⚠️  MINEUR: Fichiers analytics ÉCRASÉS
+   
+   Impact:
+   - Les KPIs sont REcalculés depuis processed
+   - Les fichiers processed NE SONT PAS modifiés
+   - Les fichiers raw NE SONT PAS modifiés
+
+   Mitigation:
+   - Analytics peut être régénéré à tout moment
+   - Source de données (processed) intacte
+
+========================================
+5. WAREHOUSE POSTGRESQL (load_employees.py)
+========================================
+
+COMPORTEMENT:
+✓ Lit employees_processed.json (lecture seule)
+✓ Utilise SCD Type 2 (Slowly Changing Dimension)
+✓ N'ÉCRASE PAS les données existantes
+✓ Gestion intelligente des doublons
+
+MÉCANISME SCD TYPE 2:
+  Employé existe?
+    NON → INSERT nouveau record
+    OUI → Données changées?
+      NON → RIEN (préserve l'existant)
+      OUI → UPDATE is_current=FALSE sur ancien
+            INSERT nouveau record avec is_current=TRUE
+
+EXEMPLE:
+  Run 1: Employee ID=5 → INSERT department_key=1, is_current=TRUE
+  Run 2: Employee ID=5, même données → RIEN (pas de doublon)
+  Run 3: Employee ID=5, nouveau dept → 
+         UPDATE ancien (is_current=FALSE)
+         INSERT nouveau (is_current=TRUE)
+
+RISQUES IDENTIFIÉS:
+❌ AUCUN - Conception anti-doublon
+✓ Historique préservé (valid_from/valid_to)
+✓ Pas de DELETE ni TRUNCATE
+✓ Transactions PostgreSQL (rollback si erreur)
+
+VÉRIFICATIONS:
+✓ Aucune opération: DROP TABLE, DELETE FROM, TRUNCATE
+✓ Clause UNIQUE sur (employee_id, is_current)
+✓ Méthode load_employee vérifie existence avant INSERT
+
+========================================
+6. VALIDATION (validate_warehouse.py)
+========================================
+
+COMPORTEMENT:
+✓ Lecture seule (SELECT queries)
+✓ Génère rapport de validation
+✓ AUCUNE modification de données
+
+RISQUES IDENTIFIÉS:
+❌ AUCUN - 100% lecture seule
+
+========================================
+7. GESTION DES ERREURS
+========================================
+
+EXTRACTION ÉCHOUE:
+  → Stage marqué 'failed'
+  → Pipeline ARRÊTÉ (critical=True pour employees/skills)
+  → Fichiers existants PRÉSERVÉS
+  → Aucune corruption
+
+CLEANING ÉCHOUE:
+  → Stage marqué 'failed'
+  → Pipeline ARRÊTÉ (critical=True pour employees/skills)
+  → Fichiers raw PRÉSERVÉS
+  → Processed peut ne pas être mis à jour (utilise ancienne version)
+
+ANALYTICS ÉCHOUE:
+  → Stage marqué 'failed'
+  → Pipeline ARRÊTÉ (critical=True)
+  → Fichiers processed PRÉSERVÉS
+  → Analytics anciens PRÉSERVÉS (pas d'écrasement si échec)
+
+WAREHOUSE ÉCHOUE:
+  → Stage marqué 'failed'
+  → Pipeline ARRÊTÉ (critical=True)
+  → PostgreSQL ROLLBACK automatique (transaction)
+  → Données warehouse PRÉSERVÉES
+
+========================================
+8. CREDENTIALS & SÉCURITÉ
+========================================
+
+ODOO:
+✓ Lecture depuis .env (odoo_connection.py)
+✓ Variables: ODOO_URL, ODOO_DATABASE, ODOO_USERNAME, ODOO_PASSWORD
+✓ Pas de hardcoding
+✓ Filtrage dans logs (password=***)
+
+POSTGRESQL:
+✓ Lecture depuis .env (db_connection.py)
+✓ Variables: DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD
+✓ Pas de hardcoding
+✓ Filtrage dans logs (DB_PASSWORD=***)
+
+========================================
+9. DÉPENDANCE ELK STACK
+========================================
+
+QUESTION: Pipeline bloqué si ELK indisponible?
+RÉPONSE: NON - Totalement indépendant
+
+FONCTIONNEMENT:
+  - Logs texte: TOUJOURS générés (logs/etl_*.log)
+  - Logs JSON: TOUJOURS générés (logs/etl_*.json)
+  - Logstash: Lit les fichiers JSON APRÈS génération
+  - Si ELK absent: Logs générés mais pas ingérés (non bloquant)
+
+VÉRIFICATION:
+✓ Aucun import elasticsearch dans les scripts ETL
+✓ Aucun import logstash dans les scripts ETL
+✓ Logger fonctionne en mode dégradé
+✓ Pipeline 100% opérationnel sans Docker
+
+========================================
+10. RÉSUMÉ DES RISQUES
+========================================
+
+RISQUE ÉLEVÉ (Perte de données):
+  ❌ AUCUN IDENTIFIÉ
+
+RISQUE MOYEN (Corruption de données):
+  ❌ AUCUN IDENTIFIÉ
+
+RISQUE FAIBLE (Écrasement attendu):
+  ⚠️  Fichiers processed: ÉCRASÉS (reconstitués depuis raw)
+  ⚠️  Fichiers analytics: ÉCRASÉS (recalculés depuis processed)
+  
+  MITIGATION: Fichiers raw JAMAIS modifiés (source de vérité)
+
+RISQUE OPÉRATIONNEL:
+  ⚠️  Si Odoo indisponible: Extraction échoue
+  ⚠️  Si PostgreSQL indisponible: Warehouse échoue
+  
+  MITIGATION: Logs détaillés + rapport d'exécution
+
+========================================
+11. DONNÉES PRÉSERVÉES GARANTIES
+========================================
+
+✓ data-lake/raw/*                  - JAMAIS modifiés
+✓ data-lake/processed/*            - Écrasés mais reconstituables
+✓ data-lake/analytics/*            - Écrasés mais recalculables
+✓ PostgreSQL dim_* tables          - Historisées (SCD Type 2)
+✓ PostgreSQL fact_* tables         - Avec UNIQUE constraints
+✓ PostgreSQL etl_metadata          - Append only (jamais supprimé)
+
+========================================
+12. RECOMMANDATIONS
+========================================
+
+AVANT PREMIÈRE EXÉCUTION:
+  1. ✓ Vérifier .env complet (Odoo + PostgreSQL)
+  2. ✓ Tester connexion Odoo: python ingestion/odoo_connection.py
+  3. ✓ Tester connexion PostgreSQL: python warehouse/db_connection.py
+  4. ⚠️  OPTIONNEL: Backup manuel de data-lake/processed/* (si besoin)
+  5. ⚠️  OPTIONNEL: Backup PostgreSQL: pg_dump rh_warehouse
+
+EXÉCUTION SÉCURISÉE:
+  - Première exécution: Mode manuel avec Odoo + PostgreSQL actifs
+  - Surveiller les logs en temps réel
+  - Vérifier le rapport d'exécution
+  - Si échec: Analyser les logs, corriger, réessayer
+
+APRÈS EXÉCUTION:
+  - Vérifier data-lake/raw/* (nouveaux fichiers timestampés)
+  - Vérifier data-lake/processed/* (mis à jour)
+  - Vérifier data-lake/analytics/* (mis à jour)
+  - Vérifier PostgreSQL avec validate_warehouse.py
+
+========================================
+13. CONCLUSION
+========================================
+
+STATUT: ✅ SÛR POUR EXÉCUTION
+
+Le pipeline ETL est conçu de manière DÉFENSIVE:
+  ✓ Fichiers raw préservés (append-only avec timestamps)
+  ✓ Warehouse avec SCD Type 2 (historisation)
+  ✓ Transactions PostgreSQL (rollback si erreur)
+  ✓ Gestion d'erreurs robuste
+  ✓ Logs complets pour audit
+  ✓ Indépendant de ELK
+
+POINTS DE VIGILANCE:
+  ⚠️  Fichiers processed/analytics écrasés (comportement attendu)
+  ⚠️  Nécessite Odoo + PostgreSQL disponibles
+  ⚠️  Première exécution: surveiller logs
+
+AUTORISATION D'EXÉCUTION: ✅ OUI
+BACKUP RECOMMANDÉ: ⚠️  OPTIONNEL (fichiers processed uniquement)
+RISQUE DE PERTE DE DONNÉES: ❌ TRÈS FAIBLE
+
+========================================

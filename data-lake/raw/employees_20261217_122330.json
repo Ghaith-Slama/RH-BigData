@@ -1,0 +1,222 @@
+{
+    "source": "Odoo RH",
+    "database": "neondb",
+    "model": "hr.employee",
+    "extracted_at": "2026-12-17T12:23:30.371177+00:00",
+    "total_employees": 24,
+    "employees": [
+        {
+            "id": 1,
+            "name": "Mitchell Admin",
+            "department_id": [
+                2,
+                "Management"
+            ],
+            "job_title": "Chief Executive Officer"
+        },
+        {
+            "id": 2,
+            "name": "Jeffrey Kelly",
+            "department_id": [
+                3,
+                "Management / Sales"
+            ],
+            "job_title": "Marketing and Community Manager"
+        },
+        {
+            "id": 3,
+            "name": "Marc Demo",
+            "department_id": [
+                4,
+                "Management / Research & Development"
+            ],
+            "job_title": "Experienced Developer"
+        },
+        {
+            "id": 4,
+            "name": "Ronnie Hart",
+            "department_id": [
+                4,
+                "Management / Research & Development"
+            ],
+            "job_title": "Team Leader"
+        },
+        {
+            "id": 5,
+            "name": "Tina Williamson",
+            "department_id": [
+                1,
+                "Management / Administration"
+            ],
+            "job_title": "Human Resources Manager"
+        },
+        {
+            "id": 6,
+            "name": "Abigail Peterson",
+            "department_id": [
+                8,
+                "Management / Professional Services / IT Testhh="
+            ],
+            "job_title": "Consultant"
+        },
+        {
+            "id": 7,
+            "name": "Audrey Peterson",
+            "department_id": [
+                7,
+                "Management / Professional Services"
+            ],
+            "job_title": "Consultant"
+        },
+        {
+            "id": 8,
+            "name": "Eli Lambert",
+            "department_id": [
+                3,
+                "Management / Sales"
+            ],
+            "job_title": "Marketing and Community Manager"
+        },
+        {
+            "id": 9,
+            "name": "Rachel Perry",
+            "department_id": [
+                3,
+                "Management / Sales"
+            ],
+            "job_title": "Marketing and Community Manager"
+        },
+        {
+            "id": 10,
+            "name": "Keith Byrd",
+            "department_id": [
+                4,
+                "Management / Research & Development"
+            ],
+            "job_title": "Experienced Developer"
+        },
+        {
+            "id": 11,
+            "name": "Doris Cole",
+            "department_id": [
+                7,
+                "Management / Professional Services"
+            ],
+            "job_title": "Consultant"
+        },
+        {
+            "id": 12,
+            "name": "Ernest Reed",
+            "department_id": [
+                7,
+                "Management / Professional Services"
+            ],
+            "job_title": "Consultant"
+        },
+        {
+            "id": 13,
+            "name": "Toni Jimenez",
+            "department_id": [
+                7,
+                "Management / Professional Services"
+            ],
+            "job_title": "Consultant"
+        },
+        {
+            "id": 14,
+            "name": "Anita Oliver",
+            "department_id": [
+                5,
+                "Management / Research & Development / R&D USA"
+            ],
+            "job_title": "Experienced Developer"
+        },
+        {
+            "id": 15,
+            "name": "Sharlene Rhodes",
+            "department_id": [
+                2,
+                "Management"
+            ],
+            "job_title": "Experienced Developer"
+        },
+        {
+            "id": 16,
+            "name": "Randall Lewis",
+            "department_id": [
+                4,
+                "Management / Research & Development"
+            ],
+            "job_title": "Experienced Developer"
+        },
+        {
+            "id": 17,
+            "name": "Jennie Fletcher",
+            "department_id": [
+                4,
+                "Management / Research & Development"
+            ],
+            "job_title": "Experienced Developer"
+        },
+        {
+            "id": 18,
+            "name": "Paul Williams",
+            "department_id": [
+                6,
+                "Management / Research & Development / R&D USA / Long Term Projects"
+            ],
+            "job_title": "Experienced Developer"
+        },
+        {
+            "id": 19,
+            "name": "Walter Horton",
+            "department_id": [
+                4,
+                "Management / Research & Development"
+            ],
+            "job_title": "Experienced Developer"
+        },
+        {
+            "id": 20,
+            "name": "Beth Evans",
+            "department_id": [
+                4,
+                "Management / Research & Development"
+            ],
+            "job_title": "Experienced Developer"
+        },
+        {
+            "id": 22,
+            "name": "ghaith slama",
+            "department_id": [
+                6,
+                "Management / Research & Development / R&D USA / Long Term Projects"
+            ],
+            "job_title": false
+        },
+        {
+            "id": 25,
+            "name": "touzgar",
+            "department_id": false,
+            "job_title": false
+        },
+        {
+            "id": 26,
+            "name": "TEST ETL DYNAMIC",
+            "department_id": [
+                8,
+                "Management / Professional Services / IT Testhh="
+            ],
+            "job_title": "Experienced Developer"
+        },
+        {
+            "id": 28,
+            "name": "TEST_AUTO_1712",
+            "department_id": [
+                6,
+                "Management / Research & Development / R&D USA / Long Term Projects"
+            ],
+            "job_title": "Trainee"
+        }
+    ]
+}

@@ -1,0 +1,35 @@
+KAFKA CONFIGURATION ISSUE - ROOT CAUSE IDENTIFIED
+================================================
+
+PROBLEM:
+- Docker Compose env var: KAFKA_ADVERTISED_LISTENERS='PLAINTEXT://localhost:9092,INTERNAL://kafka:29092'
+- Actual server.properties: advertised.listeners=PLAINTEXT://localhost:9092
+- Missing: INTERNAL://kafka:29092
+
+IMPACT:
+- External clients (localhost:9092) work
+- Docker containers trying kafka:29092 get metadata timeout
+- Spark cannot connect to Kafka for streaming
+
+ROOT CAUSE:
+- apache/kafka:3.7.0 image does not properly apply KAFKA_ADVERTISED_LISTENERS env var
+- KRaft config file overrides environment variables
+
+FIX OPTIONS:
+
+Option 1: WORKAROUND - Use kafka:9092 instead of kafka:29092
+- Change Spark KAFKA_BOOTSTRAP_SERVERS from kafka:29092 to kafka:9092
+- Risk: Port 9092 is advertised as localhost, may still fail
+
+Option 2: REBUILD KAFKA with proper config (DESTRUCTIVE)
+- Backup data
+- Fix Kafka image configuration
+- Restart with proper listeners
+- Risk: May lose existing events
+
+Option 3: DOCUMENT AS KNOWN LIMITATION
+- Kafka infrastructure issue
+- Workaround: restart Spark triggers batch processing
+- Academic project limitation
+
+RECOMMENDATION: Try Option 1 first (safest)

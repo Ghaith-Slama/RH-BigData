@@ -1,0 +1,409 @@
+{
+    "source": "Odoo HR Contracts",
+    "database": "neondb",
+    "extracted_at": "2026-12-17T00:01:00.474088+00:00",
+    "contracts": [
+        {
+            "id": 16,
+            "name": "CONTRACT-ABIGAIL-001",
+            "employee_id": [
+                6,
+                "Abigail Peterson"
+            ],
+            "job_id": [
+                3,
+                "Consultant"
+            ],
+            "department_id": [
+                8,
+                "Management / Professional Services / IT Testhh="
+            ],
+            "date_start": "2024-01-01",
+            "date_end": "2026-11-06",
+            "state": "draft",
+            "wage": 2000.0,
+            "resource_calendar_id": [
+                1,
+                "Standard 40 hours/week"
+            ],
+            "contract_type_id": [
+                4,
+                "Full-Time"
+            ]
+        },
+        {
+            "id": 4,
+            "name": "R&D Dev Contract",
+            "employee_id": [
+                14,
+                "Anita Oliver"
+            ],
+            "job_id": [
+                4,
+                "Experienced Developer"
+            ],
+            "department_id": [
+                5,
+                "Management / Research & Development / R&D USA"
+            ],
+            "date_start": "2026-03-01",
+            "date_end": false,
+            "state": "open",
+            "wage": 4500.0,
+            "resource_calendar_id": [
+                1,
+                "Standard 40 hours/week"
+            ],
+            "contract_type_id": false
+        },
+        {
+            "id": 13,
+            "name": "Audrey Peterson Contract",
+            "employee_id": [
+                7,
+                "Audrey Peterson"
+            ],
+            "job_id": [
+                3,
+                "Consultant"
+            ],
+            "department_id": [
+                7,
+                "Management / Professional Services"
+            ],
+            "date_start": "2014-01-01",
+            "date_end": "2014-12-31",
+            "state": "close",
+            "wage": 3700.0,
+            "resource_calendar_id": [
+                1,
+                "Standard 40 hours/week"
+            ],
+            "contract_type_id": false
+        },
+        {
+            "id": 14,
+            "name": "Audrey Peterson Contract",
+            "employee_id": [
+                7,
+                "Audrey Peterson"
+            ],
+            "job_id": [
+                3,
+                "Consultant"
+            ],
+            "department_id": [
+                7,
+                "Management / Professional Services"
+            ],
+            "date_start": "2015-01-01",
+            "date_end": "2017-12-01",
+            "state": "close",
+            "wage": 3750.0,
+            "resource_calendar_id": [
+                1,
+                "Standard 40 hours/week"
+            ],
+            "contract_type_id": false
+        },
+        {
+            "id": 10,
+            "name": "Jennie Fletcher Contract",
+            "employee_id": [
+                17,
+                "Jennie Fletcher"
+            ],
+            "job_id": [
+                4,
+                "Experienced Developer"
+            ],
+            "department_id": [
+                4,
+                "Management / Research & Development"
+            ],
+            "date_start": "2026-11-01",
+            "date_end": false,
+            "state": "cancel",
+            "wage": 3750.0,
+            "resource_calendar_id": [
+                1,
+                "Standard 40 hours/week"
+            ],
+            "contract_type_id": false
+        },
+        {
+            "id": 12,
+            "name": "Keith Byrd Contract",
+            "employee_id": [
+                10,
+                "Keith Byrd"
+            ],
+            "job_id": [
+                4,
+                "Experienced Developer"
+            ],
+            "department_id": [
+                4,
+                "Management / Research & Development"
+            ],
+            "date_start": "2015-01-01",
+            "date_end": "2026-11-05",
+            "state": "close",
+            "wage": 3650.0,
+            "resource_calendar_id": [
+                1,
+                "Standard 40 hours/week"
+            ],
+            "contract_type_id": false
+        },
+        {
+            "id": 6,
+            "name": "Demo Contract",
+            "employee_id": [
+                3,
+                "Marc Demo"
+            ],
+            "job_id": [
+                4,
+                "Experienced Developer"
+            ],
+            "department_id": [
+                4,
+                "Management / Research & Development"
+            ],
+            "date_start": "2025-09-05",
+            "date_end": false,
+            "state": "draft",
+            "wage": 3750.0,
+            "resource_calendar_id": [
+                1,
+                "Standard 40 hours/week"
+            ],
+            "contract_type_id": false
+        },
+        {
+            "id": 1,
+            "name": "Mitchell Admin Contract",
+            "employee_id": [
+                1,
+                "Mitchell Admin"
+            ],
+            "job_id": [
+                1,
+                "Chief Executive Officer"
+            ],
+            "department_id": [
+                2,
+                "Management"
+            ],
+            "date_start": "2026-01-01",
+            "date_end": "2026-11-15",
+            "state": "close",
+            "wage": 7540.0,
+            "resource_calendar_id": [
+                3,
+                "Standard 38 hours/week"
+            ],
+            "contract_type_id": false
+        },
+        {
+            "id": 2,
+            "name": "Contract For Mitchell Admin",
+            "employee_id": [
+                1,
+                "Mitchell Admin"
+            ],
+            "job_id": false,
+            "department_id": false,
+            "date_start": "2026-11-16",
+            "date_end": "2026-12-31",
+            "state": "open",
+            "wage": 5500.0,
+            "resource_calendar_id": [
+                1,
+                "Standard 40 hours/week"
+            ],
+            "contract_type_id": false
+        },
+        {
+            "id": 11,
+            "name": "Paul Williams Contract",
+            "employee_id": [
+                18,
+                "Paul Williams"
+            ],
+            "job_id": [
+                4,
+                "Experienced Developer"
+            ],
+            "department_id": [
+                6,
+                "Management / Research & Development / R&D USA / Long Term Projects"
+            ],
+            "date_start": "2026-11-01",
+            "date_end": false,
+            "state": "cancel",
+            "wage": 3950.0,
+            "resource_calendar_id": [
+                1,
+                "Standard 40 hours/week"
+            ],
+            "contract_type_id": false
+        },
+        {
+            "id": 5,
+            "name": "Randall Lewis Contract",
+            "employee_id": [
+                16,
+                "Randall Lewis"
+            ],
+            "job_id": [
+                4,
+                "Experienced Developer"
+            ],
+            "department_id": [
+                4,
+                "Management / Research & Development"
+            ],
+            "date_start": "2026-02-01",
+            "date_end": "2026-12-01",
+            "state": "close",
+            "wage": 4500.0,
+            "resource_calendar_id": [
+                1,
+                "Standard 40 hours/week"
+            ],
+            "contract_type_id": false
+        },
+        {
+            "id": 3,
+            "name": "Ronnie Hart Contract",
+            "employee_id": [
+                4,
+                "Ronnie Hart"
+            ],
+            "job_id": [
+                2,
+                "Chief Technical Officer"
+            ],
+            "department_id": [
+                4,
+                "Management / Research & Development"
+            ],
+            "date_start": "2026-01-01",
+            "date_end": false,
+            "state": "open",
+            "wage": 4000.0,
+            "resource_calendar_id": [
+                1,
+                "Standard 40 hours/week"
+            ],
+            "contract_type_id": false
+        },
+        {
+            "id": 8,
+            "name": "Sharlene Rhodes Contract",
+            "employee_id": [
+                15,
+                "Sharlene Rhodes"
+            ],
+            "job_id": [
+                4,
+                "Experienced Developer"
+            ],
+            "department_id": [
+                2,
+                "Management"
+            ],
+            "date_start": "2026-11-01",
+            "date_end": "2026-12-01",
+            "state": "draft",
+            "wage": 4000.0,
+            "resource_calendar_id": [
+                1,
+                "Standard 40 hours/week"
+            ],
+            "contract_type_id": false
+        },
+        {
+            "id": 15,
+            "name": "Tina Williamson Contract",
+            "employee_id": [
+                5,
+                "Tina Williamson"
+            ],
+            "job_id": [
+                5,
+                "Human Resources Manager"
+            ],
+            "department_id": [
+                1,
+                "Management / Administration"
+            ],
+            "date_start": "2015-01-01",
+            "date_end": "2018-02-01",
+            "state": "close",
+            "wage": 3750.0,
+            "resource_calendar_id": [
+                1,
+                "Standard 40 hours/week"
+            ],
+            "contract_type_id": false
+        },
+        {
+            "id": 9,
+            "name": "Toni Jimenez",
+            "employee_id": [
+                13,
+                "Toni Jimenez"
+            ],
+            "job_id": [
+                3,
+                "Consultant"
+            ],
+            "department_id": [
+                7,
+                "Management / Professional Services"
+            ],
+            "date_start": "2026-11-01",
+            "date_end": "2026-12-01",
+            "state": "draft",
+            "wage": 4200.0,
+            "resource_calendar_id": [
+                1,
+                "Standard 40 hours/week"
+            ],
+            "contract_type_id": false
+        },
+        {
+            "id": 7,
+            "name": "Walter Horton Contract",
+            "employee_id": [
+                19,
+                "Walter Horton"
+            ],
+            "job_id": [
+                4,
+                "Experienced Developer"
+            ],
+            "department_id": [
+                4,
+                "Management / Research & Development"
+            ],
+            "date_start": "2026-03-01",
+            "date_end": false,
+            "state": "open",
+            "wage": 4600.0,
+            "resource_calendar_id": [
+                1,
+                "Standard 40 hours/week"
+            ],
+            "contract_type_id": false
+        }
+    ],
+    "summary": {
+        "total_contracts": 16,
+        "employees_with_contracts": 14,
+        "active_contracts": 4
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "total_employees": 20,
+    "employees_with_contracts": 14,
+    "employees_with_skills": 18,
+    "employees_with_leave_requests": 6,
+    "employees_with_attendance": 2,
+    "contract_coverage_pct": 70.0,
+    "skills_coverage_pct": 90.0,
+    "leave_usage_pct": 30.0,
+    "attendance_coverage_pct": 10.0
+}

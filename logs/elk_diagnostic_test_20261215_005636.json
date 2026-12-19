@@ -1,0 +1,2 @@
+{"@timestamp":"2026-12-15T01:00:00.000Z","log_level":"INFO","component":"diagnostic_test","message":"First test event","execution_id":"diag_001"}
+{"@timestamp":"2026-12-15T01:00:01.000Z","log_level":"WARNING","component":"diagnostic_test","message":"Second test event","execution_id":"diag_001"}

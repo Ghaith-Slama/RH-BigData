@@ -1,0 +1,5 @@
+project_id,project_name,start_date,end_date,status,priority,description
+1,Website Redesign,2026-01-01,2026-06-30,in_progress,high,Redesign company website with modern UI
+2,Mobile App Development,2026-02-15,2026-12-31,in_progress,high,Develop iOS and Android mobile application
+3,Database Migration,2026-03-01,2026-04-30,completed,medium,Migrate legacy database to PostgreSQL
+4,HR System Integration,2026-04-01,2026-08-31,in_progress,medium,Integrate HR modules with ERP system

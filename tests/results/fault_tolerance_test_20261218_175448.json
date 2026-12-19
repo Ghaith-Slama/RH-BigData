@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-12-18T17:54:48.742868",
+  "tests": {
+    "spark_restart": {
+      "status": "SKIPPED",
+      "reason": "Not enabled (use --enable-spark-restart)"
+    },
+    "mongodb_unavailability": {
+      "status": "SKIPPED",
+      "reason": "Destructive test disabled by default (use --enable-mongodb-test to activate)"
+    }
+  },
+  "configuration": {
+    "skip_mongodb_test": true,
+    "enable_spark_restart_test": false
+  }
+}

@@ -1,0 +1,556 @@
+{
+    "source": "Odoo HR Leaves",
+    "database": "neondb",
+    "extracted_at": "2026-12-18T21:59:05.629694+00:00",
+    "leave_types": [
+        {
+            "id": 1,
+            "name": "Paid Time Off",
+            "request_unit": "day"
+        },
+        {
+            "id": 2,
+            "name": "Sick Time Off",
+            "request_unit": "day"
+        },
+        {
+            "id": 3,
+            "name": "Compensatory Days",
+            "request_unit": "hour"
+        },
+        {
+            "id": 4,
+            "name": "Unpaid",
+            "request_unit": "hour"
+        },
+        {
+            "id": 5,
+            "name": "Parental Leaves",
+            "request_unit": "day"
+        },
+        {
+            "id": 6,
+            "name": "Training Time Off",
+            "request_unit": "day"
+        },
+        {
+            "id": 7,
+            "name": "Extra Hours",
+            "request_unit": "hour"
+        }
+    ],
+    "leaves": [
+        {
+            "id": 6,
+            "name": "Trip",
+            "employee_id": [
+                14,
+                "Anita Oliver"
+            ],
+            "holiday_status_id": [
+                1,
+                "Paid Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-11-09 07:00:00",
+            "date_to": "2026-11-11 16:00:00",
+            "number_of_days": 3.0,
+            "request_date_from": "2026-11-09",
+            "request_date_to": "2026-11-11"
+        },
+        {
+            "id": 5,
+            "name": "Trip to Paris",
+            "employee_id": [
+                14,
+                "Anita Oliver"
+            ],
+            "holiday_status_id": [
+                1,
+                "Paid Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-11-22 07:00:00",
+            "date_to": "2026-11-28 16:00:00",
+            "number_of_days": 5.0,
+            "request_date_from": "2026-11-22",
+            "request_date_to": "2026-11-28"
+        },
+        {
+            "id": 8,
+            "name": "Sick day",
+            "employee_id": [
+                3,
+                "Marc Demo"
+            ],
+            "holiday_status_id": [
+                2,
+                "Sick Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-11-02 07:00:00",
+            "date_to": "2026-11-04 16:00:00",
+            "number_of_days": 3.0,
+            "request_date_from": "2026-11-02",
+            "request_date_to": "2026-11-04"
+        },
+        {
+            "id": 7,
+            "name": "Sick day",
+            "employee_id": [
+                3,
+                "Marc Demo"
+            ],
+            "holiday_status_id": [
+                2,
+                "Sick Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-12-07 07:00:00",
+            "date_to": "2026-12-09 16:00:00",
+            "number_of_days": 3.0,
+            "request_date_from": "2026-12-07",
+            "request_date_to": "2026-12-09"
+        },
+        {
+            "id": 1,
+            "name": "Trip with Family",
+            "employee_id": [
+                1,
+                "Mitchell Admin"
+            ],
+            "holiday_status_id": [
+                3,
+                "Compensatory Days"
+            ],
+            "state": "refuse",
+            "date_from": "2026-11-02 08:00:00",
+            "date_to": "2026-11-04 16:36:00",
+            "number_of_days": 3.0,
+            "request_date_from": "2026-11-02",
+            "request_date_to": "2026-11-04"
+        },
+        {
+            "id": 2,
+            "name": "Doctor Appointment",
+            "employee_id": [
+                1,
+                "Mitchell Admin"
+            ],
+            "holiday_status_id": [
+                2,
+                "Sick Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-11-23 08:00:00",
+            "date_to": "2026-11-25 17:00:00",
+            "number_of_days": 3.0,
+            "request_date_from": "2026-11-23",
+            "request_date_to": "2026-11-25"
+        },
+        {
+            "id": 11,
+            "name": "Dentist appointment",
+            "employee_id": [
+                18,
+                "Paul Williams"
+            ],
+            "holiday_status_id": [
+                2,
+                "Sick Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-12-07 07:00:00",
+            "date_to": "2026-12-07 16:00:00",
+            "number_of_days": 1.0,
+            "request_date_from": "2026-12-07",
+            "request_date_to": "2026-12-07"
+        },
+        {
+            "id": 12,
+            "name": "Second dentist appointment",
+            "employee_id": [
+                18,
+                "Paul Williams"
+            ],
+            "holiday_status_id": [
+                2,
+                "Sick Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2027-03-03 07:00:00",
+            "date_to": "2027-03-03 16:00:00",
+            "number_of_days": 1.0,
+            "request_date_from": "2027-03-03",
+            "request_date_to": "2027-03-03"
+        },
+        {
+            "id": 3,
+            "name": "Trip with Friends",
+            "employee_id": [
+                4,
+                "Ronnie Hart"
+            ],
+            "holiday_status_id": [
+                1,
+                "Paid Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-11-14 07:00:00",
+            "date_to": "2026-11-20 16:00:00",
+            "number_of_days": 5.0,
+            "request_date_from": "2026-11-14",
+            "request_date_to": "2026-11-20"
+        },
+        {
+            "id": 4,
+            "name": "Dentist appointment",
+            "employee_id": [
+                4,
+                "Ronnie Hart"
+            ],
+            "holiday_status_id": [
+                2,
+                "Sick Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-12-21 07:00:00",
+            "date_to": "2026-12-23 16:00:00",
+            "number_of_days": 3.0,
+            "request_date_from": "2026-12-21",
+            "request_date_to": "2026-12-23"
+        },
+        {
+            "id": 9,
+            "name": "Trip to London",
+            "employee_id": [
+                15,
+                "Sharlene Rhodes"
+            ],
+            "holiday_status_id": [
+                1,
+                "Paid Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-11-09 07:00:00",
+            "date_to": "2026-11-16 16:00:00",
+            "number_of_days": 6.0,
+            "request_date_from": "2026-11-09",
+            "request_date_to": "2026-11-16"
+        },
+        {
+            "id": 10,
+            "name": "Doctor Appointment",
+            "employee_id": [
+                15,
+                "Sharlene Rhodes"
+            ],
+            "holiday_status_id": [
+                2,
+                "Sick Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-11-30 07:00:00",
+            "date_to": "2026-12-02 16:00:00",
+            "number_of_days": 3.0,
+            "request_date_from": "2026-11-30",
+            "request_date_to": "2026-12-02"
+        }
+    ],
+    "allocations": [
+        {
+            "id": 8,
+            "name": "Paid Time Off for Anita Oliver",
+            "employee_id": [
+                14,
+                "Anita Oliver"
+            ],
+            "holiday_status_id": [
+                1,
+                "Paid Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 20.0,
+            "allocation_type": "regular"
+        },
+        {
+            "id": 9,
+            "name": "Compliance Training",
+            "employee_id": [
+                14,
+                "Anita Oliver"
+            ],
+            "holiday_status_id": [
+                6,
+                "Training Time Off"
+            ],
+            "state": "confirm",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 7.0,
+            "allocation_type": "regular"
+        },
+        {
+            "id": 13,
+            "name": "Consulting Training",
+            "employee_id": [
+                7,
+                "Audrey Peterson"
+            ],
+            "holiday_status_id": [
+                6,
+                "Training Time Off"
+            ],
+            "state": "confirm",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 7.0,
+            "allocation_type": "regular"
+        },
+        {
+            "id": 12,
+            "name": "Paid Time Off for Audrey Peterson",
+            "employee_id": [
+                7,
+                "Audrey Peterson"
+            ],
+            "holiday_status_id": [
+                1,
+                "Paid Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 20.0,
+            "allocation_type": "regular"
+        },
+        {
+            "id": 11,
+            "name": "Time Management Training",
+            "employee_id": [
+                3,
+                "Marc Demo"
+            ],
+            "holiday_status_id": [
+                6,
+                "Training Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 7.0,
+            "allocation_type": "regular"
+        },
+        {
+            "id": 10,
+            "name": "Paid Time Off for Marc Demo",
+            "employee_id": [
+                3,
+                "Marc Demo"
+            ],
+            "holiday_status_id": [
+                1,
+                "Paid Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 20.0,
+            "allocation_type": "regular"
+        },
+        {
+            "id": 3,
+            "name": "Functional Training",
+            "employee_id": [
+                1,
+                "Mitchell Admin"
+            ],
+            "holiday_status_id": [
+                6,
+                "Training Time Off"
+            ],
+            "state": "confirm",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 7.0,
+            "allocation_type": "regular"
+        },
+        {
+            "id": 1,
+            "name": "Paid Time Off for Mitchell Admin",
+            "employee_id": [
+                1,
+                "Mitchell Admin"
+            ],
+            "holiday_status_id": [
+                1,
+                "Paid Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 20.0,
+            "allocation_type": "regular"
+        },
+        {
+            "id": 2,
+            "name": "International Tour",
+            "employee_id": [
+                1,
+                "Mitchell Admin"
+            ],
+            "holiday_status_id": [
+                3,
+                "Compensatory Days"
+            ],
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 7.0,
+            "allocation_type": "regular"
+        },
+        {
+            "id": 4,
+            "name": "Compensation",
+            "employee_id": [
+                1,
+                "Mitchell Admin"
+            ],
+            "holiday_status_id": [
+                3,
+                "Compensatory Days"
+            ],
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 12.0,
+            "allocation_type": "regular"
+        },
+        {
+            "id": 16,
+            "name": "Paid Time Off for Kim",
+            "employee_id": [
+                18,
+                "Paul Williams"
+            ],
+            "holiday_status_id": [
+                1,
+                "Paid Time Off"
+            ],
+            "state": "confirm",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 20.0,
+            "allocation_type": "regular"
+        },
+        {
+            "id": 17,
+            "name": "Onboarding Training",
+            "employee_id": [
+                18,
+                "Paul Williams"
+            ],
+            "holiday_status_id": [
+                6,
+                "Training Time Off"
+            ],
+            "state": "confirm",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 5.0,
+            "allocation_type": "regular"
+        },
+        {
+            "id": 5,
+            "name": "Paid Time Off for Ronnie Hart",
+            "employee_id": [
+                4,
+                "Ronnie Hart"
+            ],
+            "holiday_status_id": [
+                1,
+                "Paid Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 20.0,
+            "allocation_type": "regular"
+        },
+        {
+            "id": 7,
+            "name": "Soft Skills Training",
+            "employee_id": [
+                4,
+                "Ronnie Hart"
+            ],
+            "holiday_status_id": [
+                6,
+                "Training Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 12.0,
+            "allocation_type": "regular"
+        },
+        {
+            "id": 6,
+            "name": "Parental Leaves",
+            "employee_id": [
+                4,
+                "Ronnie Hart"
+            ],
+            "holiday_status_id": [
+                5,
+                "Parental Leaves"
+            ],
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 10.0,
+            "allocation_type": "regular"
+        },
+        {
+            "id": 14,
+            "name": "Paid Time Off for Olivia",
+            "employee_id": [
+                15,
+                "Sharlene Rhodes"
+            ],
+            "holiday_status_id": [
+                1,
+                "Paid Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 20.0,
+            "allocation_type": "regular"
+        },
+        {
+            "id": 15,
+            "name": "Software Development Training",
+            "employee_id": [
+                15,
+                "Sharlene Rhodes"
+            ],
+            "holiday_status_id": [
+                6,
+                "Training Time Off"
+            ],
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 5.0,
+            "allocation_type": "regular"
+        }
+    ],
+    "summary": {
+        "total_leave_types": 7,
+        "total_leaves": 12,
+        "total_allocations": 17
+    }
+}

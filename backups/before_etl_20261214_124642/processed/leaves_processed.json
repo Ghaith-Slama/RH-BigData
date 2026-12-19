@@ -1,0 +1,417 @@
+{
+    "source": "Odoo HR Leaves",
+    "processing_date": "2026-11-19T02:57:53.543643+00:00",
+    "leave_types": [
+        {
+            "leave_type_id": 1,
+            "leave_type_name": "Paid Time Off",
+            "request_unit": "day"
+        },
+        {
+            "leave_type_id": 2,
+            "leave_type_name": "Sick Time Off",
+            "request_unit": "day"
+        },
+        {
+            "leave_type_id": 3,
+            "leave_type_name": "Compensatory Days",
+            "request_unit": "hour"
+        },
+        {
+            "leave_type_id": 4,
+            "leave_type_name": "Unpaid",
+            "request_unit": "hour"
+        },
+        {
+            "leave_type_id": 5,
+            "leave_type_name": "Parental Leaves",
+            "request_unit": "day"
+        },
+        {
+            "leave_type_id": 6,
+            "leave_type_name": "Training Time Off",
+            "request_unit": "day"
+        },
+        {
+            "leave_type_id": 7,
+            "leave_type_name": "Extra Hours",
+            "request_unit": "hour"
+        }
+    ],
+    "leaves": [
+        {
+            "leave_id": 6,
+            "employee_id": 14,
+            "employee_name": "Anita Oliver",
+            "leave_type_id": 1,
+            "leave_type_name": "Paid Time Off",
+            "description": "Trip",
+            "state": "validate1",
+            "date_from": "2026-11-09 07:00:00",
+            "date_to": "2026-11-11 16:00:00",
+            "number_of_days": 3.0
+        },
+        {
+            "leave_id": 5,
+            "employee_id": 14,
+            "employee_name": "Anita Oliver",
+            "leave_type_id": 1,
+            "leave_type_name": "Paid Time Off",
+            "description": "Trip to Paris",
+            "state": "validate",
+            "date_from": "2026-11-22 07:00:00",
+            "date_to": "2026-11-28 16:00:00",
+            "number_of_days": 5.0
+        },
+        {
+            "leave_id": 8,
+            "employee_id": 3,
+            "employee_name": "Marc Demo",
+            "leave_type_id": 2,
+            "leave_type_name": "Sick Time Off",
+            "description": "Sick day",
+            "state": "validate",
+            "date_from": "2026-11-02 07:00:00",
+            "date_to": "2026-11-04 16:00:00",
+            "number_of_days": 3.0
+        },
+        {
+            "leave_id": 7,
+            "employee_id": 3,
+            "employee_name": "Marc Demo",
+            "leave_type_id": 2,
+            "leave_type_name": "Sick Time Off",
+            "description": "Sick day",
+            "state": "validate",
+            "date_from": "2026-12-07 07:00:00",
+            "date_to": "2026-12-09 16:00:00",
+            "number_of_days": 3.0
+        },
+        {
+            "leave_id": 1,
+            "employee_id": 1,
+            "employee_name": "Mitchell Admin",
+            "leave_type_id": 3,
+            "leave_type_name": "Compensatory Days",
+            "description": "Trip with Family",
+            "state": "confirm",
+            "date_from": "2026-11-02 08:00:00",
+            "date_to": "2026-11-04 16:36:00",
+            "number_of_days": 3.0
+        },
+        {
+            "leave_id": 2,
+            "employee_id": 1,
+            "employee_name": "Mitchell Admin",
+            "leave_type_id": 2,
+            "leave_type_name": "Sick Time Off",
+            "description": "Doctor Appointment",
+            "state": "validate",
+            "date_from": "2026-11-23 08:00:00",
+            "date_to": "2026-11-25 17:00:00",
+            "number_of_days": 3.0
+        },
+        {
+            "leave_id": 11,
+            "employee_id": 18,
+            "employee_name": "Paul Williams",
+            "leave_type_id": 2,
+            "leave_type_name": "Sick Time Off",
+            "description": "Dentist appointment",
+            "state": "validate",
+            "date_from": "2026-12-07 07:00:00",
+            "date_to": "2026-12-07 16:00:00",
+            "number_of_days": 1.0
+        },
+        {
+            "leave_id": 12,
+            "employee_id": 18,
+            "employee_name": "Paul Williams",
+            "leave_type_id": 2,
+            "leave_type_name": "Sick Time Off",
+            "description": "Second dentist appointment",
+            "state": "validate",
+            "date_from": "2027-03-03 07:00:00",
+            "date_to": "2027-03-03 16:00:00",
+            "number_of_days": 1.0
+        },
+        {
+            "leave_id": 3,
+            "employee_id": 4,
+            "employee_name": "Ronnie Hart",
+            "leave_type_id": 1,
+            "leave_type_name": "Paid Time Off",
+            "description": "Trip with Friends",
+            "state": "validate",
+            "date_from": "2026-11-14 07:00:00",
+            "date_to": "2026-11-20 16:00:00",
+            "number_of_days": 5.0
+        },
+        {
+            "leave_id": 4,
+            "employee_id": 4,
+            "employee_name": "Ronnie Hart",
+            "leave_type_id": 2,
+            "leave_type_name": "Sick Time Off",
+            "description": "Dentist appointment",
+            "state": "validate",
+            "date_from": "2026-12-21 07:00:00",
+            "date_to": "2026-12-23 16:00:00",
+            "number_of_days": 3.0
+        },
+        {
+            "leave_id": 9,
+            "employee_id": 15,
+            "employee_name": "Sharlene Rhodes",
+            "leave_type_id": 1,
+            "leave_type_name": "Paid Time Off",
+            "description": "Trip to London",
+            "state": "validate",
+            "date_from": "2026-11-09 07:00:00",
+            "date_to": "2026-11-16 16:00:00",
+            "number_of_days": 6.0
+        },
+        {
+            "leave_id": 10,
+            "employee_id": 15,
+            "employee_name": "Sharlene Rhodes",
+            "leave_type_id": 2,
+            "leave_type_name": "Sick Time Off",
+            "description": "Doctor Appointment",
+            "state": "validate",
+            "date_from": "2026-11-30 07:00:00",
+            "date_to": "2026-12-02 16:00:00",
+            "number_of_days": 3.0
+        }
+    ],
+    "allocations": [
+        {
+            "allocation_id": 8,
+            "employee_id": 14,
+            "employee_name": "Anita Oliver",
+            "leave_type_id": 1,
+            "leave_type_name": "Paid Time Off",
+            "description": "Paid Time Off for Anita Oliver",
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 20.0,
+            "allocation_type": "regular"
+        },
+        {
+            "allocation_id": 9,
+            "employee_id": 14,
+            "employee_name": "Anita Oliver",
+            "leave_type_id": 6,
+            "leave_type_name": "Training Time Off",
+            "description": "Compliance Training",
+            "state": "confirm",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 7.0,
+            "allocation_type": "regular"
+        },
+        {
+            "allocation_id": 13,
+            "employee_id": 7,
+            "employee_name": "Audrey Peterson",
+            "leave_type_id": 6,
+            "leave_type_name": "Training Time Off",
+            "description": "Consulting Training",
+            "state": "confirm",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 7.0,
+            "allocation_type": "regular"
+        },
+        {
+            "allocation_id": 12,
+            "employee_id": 7,
+            "employee_name": "Audrey Peterson",
+            "leave_type_id": 1,
+            "leave_type_name": "Paid Time Off",
+            "description": "Paid Time Off for Audrey Peterson",
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 20.0,
+            "allocation_type": "regular"
+        },
+        {
+            "allocation_id": 11,
+            "employee_id": 3,
+            "employee_name": "Marc Demo",
+            "leave_type_id": 6,
+            "leave_type_name": "Training Time Off",
+            "description": "Time Management Training",
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 7.0,
+            "allocation_type": "regular"
+        },
+        {
+            "allocation_id": 10,
+            "employee_id": 3,
+            "employee_name": "Marc Demo",
+            "leave_type_id": 1,
+            "leave_type_name": "Paid Time Off",
+            "description": "Paid Time Off for Marc Demo",
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 20.0,
+            "allocation_type": "regular"
+        },
+        {
+            "allocation_id": 3,
+            "employee_id": 1,
+            "employee_name": "Mitchell Admin",
+            "leave_type_id": 6,
+            "leave_type_name": "Training Time Off",
+            "description": "Functional Training",
+            "state": "confirm",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 7.0,
+            "allocation_type": "regular"
+        },
+        {
+            "allocation_id": 1,
+            "employee_id": 1,
+            "employee_name": "Mitchell Admin",
+            "leave_type_id": 1,
+            "leave_type_name": "Paid Time Off",
+            "description": "Paid Time Off for Mitchell Admin",
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 20.0,
+            "allocation_type": "regular"
+        },
+        {
+            "allocation_id": 2,
+            "employee_id": 1,
+            "employee_name": "Mitchell Admin",
+            "leave_type_id": 3,
+            "leave_type_name": "Compensatory Days",
+            "description": "International Tour",
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 7.0,
+            "allocation_type": "regular"
+        },
+        {
+            "allocation_id": 4,
+            "employee_id": 1,
+            "employee_name": "Mitchell Admin",
+            "leave_type_id": 3,
+            "leave_type_name": "Compensatory Days",
+            "description": "Compensation",
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 12.0,
+            "allocation_type": "regular"
+        },
+        {
+            "allocation_id": 16,
+            "employee_id": 18,
+            "employee_name": "Paul Williams",
+            "leave_type_id": 1,
+            "leave_type_name": "Paid Time Off",
+            "description": "Paid Time Off for Kim",
+            "state": "confirm",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 20.0,
+            "allocation_type": "regular"
+        },
+        {
+            "allocation_id": 17,
+            "employee_id": 18,
+            "employee_name": "Paul Williams",
+            "leave_type_id": 6,
+            "leave_type_name": "Training Time Off",
+            "description": "Onboarding Training",
+            "state": "confirm",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 5.0,
+            "allocation_type": "regular"
+        },
+        {
+            "allocation_id": 5,
+            "employee_id": 4,
+            "employee_name": "Ronnie Hart",
+            "leave_type_id": 1,
+            "leave_type_name": "Paid Time Off",
+            "description": "Paid Time Off for Ronnie Hart",
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 20.0,
+            "allocation_type": "regular"
+        },
+        {
+            "allocation_id": 7,
+            "employee_id": 4,
+            "employee_name": "Ronnie Hart",
+            "leave_type_id": 6,
+            "leave_type_name": "Training Time Off",
+            "description": "Soft Skills Training",
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 12.0,
+            "allocation_type": "regular"
+        },
+        {
+            "allocation_id": 6,
+            "employee_id": 4,
+            "employee_name": "Ronnie Hart",
+            "leave_type_id": 5,
+            "leave_type_name": "Parental Leaves",
+            "description": "Parental Leaves",
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 10.0,
+            "allocation_type": "regular"
+        },
+        {
+            "allocation_id": 14,
+            "employee_id": 15,
+            "employee_name": "Sharlene Rhodes",
+            "leave_type_id": 1,
+            "leave_type_name": "Paid Time Off",
+            "description": "Paid Time Off for Olivia",
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 20.0,
+            "allocation_type": "regular"
+        },
+        {
+            "allocation_id": 15,
+            "employee_id": 15,
+            "employee_name": "Sharlene Rhodes",
+            "leave_type_id": 6,
+            "leave_type_name": "Training Time Off",
+            "description": "Software Development Training",
+            "state": "validate",
+            "date_from": "2026-01-01",
+            "date_to": "2026-12-31",
+            "number_of_days": 5.0,
+            "allocation_type": "regular"
+        }
+    ],
+    "summary": {
+        "total_leave_types": 7,
+        "total_leaves": 12,
+        "total_allocations": 17,
+        "employees_with_leaves": 6,
+        "employees_with_allocations": 7
+    }
+}
